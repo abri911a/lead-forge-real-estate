@@ -450,7 +450,7 @@ const PropertyForForeigners = () => (
 
         <WhatsAppOfferBox
           heading="Not sure which one fits?"
-          body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects you can legally buy, with today's price."
+          body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects you can legally buy, with today's price. You pay me nothing. The developer pays my commission."
           message="Hi Waleed, which of these projects can I buy?"
           showPublications
         />

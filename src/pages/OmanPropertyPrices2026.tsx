@@ -108,9 +108,8 @@ const rows: Row[] = [
     unit: "Studio",
     before: "42,000 for 50 m² (840 per m²)",
     beforeSource: {
-      label: "Vista Real Estate",
+      label: "broker listing",
       date: "May 2025",
-      href: "https://web.archive.org/web/20250619125314/https://vistaoman.com/Properties-for-sale-rent/sale/apartments-flat-oman/mabela/great-offer-50-sqm-freehold-studio-apartment-in-wadi-zaha/",
     },
     after: "54,705 for 54 m² (1,013 per m²)",
     afterSource: {

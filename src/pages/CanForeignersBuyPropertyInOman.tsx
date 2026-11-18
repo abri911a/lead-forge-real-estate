@@ -137,7 +137,7 @@ const CanForeignersBuyPropertyInOman = () => {
           <WhatsAppOfferBox
             showPublications
             heading="Not sure what you can buy?"
-            body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects you can legally buy."
+            body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects you can legally buy. You pay me nothing. The developer pays my commission."
             message="Hi Waleed, what property can I buy in Oman?"
           />
 
