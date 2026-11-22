@@ -39,7 +39,7 @@ const articleJsonLd = {
     jobTitle: "Real Estate Advisor",
   },
   datePublished: "2026-06-14",
-  dateModified: "2026-10-08",
+  dateModified: "2026-11-22",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
   about: "Off-plan property prices in Oman, 2025 to 2026",
@@ -396,9 +396,10 @@ const OmanPropertyPrices2026 = () => (
               size.
             </li>
             <li>
-              <span className="text-foreground">Azura (Al Mouj):</span> Phase III and IV start at
-              69,000 plus VAT. Phase II started at 88,000. These are different buildings, so this
-              is not a price drop.
+              <span className="text-foreground">Azura (Al Mouj):</span> Phase III and IV started at
+              69,000 plus VAT in February 2026. Phase II started at 88,000. These are different
+              buildings, so this is not a price drop. All Azura phases are now sold out from the
+              developer (Al Mouj sales, 22 November 2026).
             </li>
             <li>
               <span className="text-foreground">Zen Residences (Muscat Bay):</span> the studios and

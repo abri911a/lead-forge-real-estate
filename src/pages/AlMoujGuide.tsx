@@ -24,6 +24,9 @@ const sources = [
   { label: "Al Mouj Muscat, 20th anniversary brochure (2026)" },
   { label: "Al Mouj Muscat, homepage (checked 11 Oct 2026)" },
   { label: "Al Mouj Muscat, Azura III and IV (launched 15 Feb 2026)" },
+  { label: "Al Mouj Muscat sales: all Azura phases sold out from the developer (by voice note, 22 Nov 2026)" },
+  { label: "Tathmeer Properties, Sky Park price list (10 Oct 2026)" },
+  { label: "Muscat Daily, Tathmeer and Al Mouj sign deal for a freehold project (25 Oct 2025)", href: "https://www.muscatdaily.com/2025/10/25/tathmeer-al-mouj-sign-deal-to-develop-premium-freehold-residential-destination/" },
   { label: "Al Mouj Muscat, Golf Links" },
   { label: "Royal Decree 12/2006, ownership in Integrated Tourism Complexes (Ministry of Housing)", href: "https://www.housing.gov.om/cmsapi/files/content/Royal%20Decree%20-%20Real%20Estate%20Ownership%20Act%20for%20the%20Integrated%20Tourism%20Complexes.pdf" },
   { label: "Times of Oman, legal framework for foreign ownership in ITCs (25 Jul 2026)", href: "https://cdn.timesofoman.com/article/174831-legal-framework-governing-foreign-ownership-in-omans-itcs" },
@@ -53,7 +56,7 @@ const AlMoujGuide = () => (
         title: "Al Mouj Muscat Buyer Guide (2026): Prices, Ownership, Residency",
         description,
         datePublished: "2025-01-19",
-        dateModified: "2026-11-11",
+        dateModified: "2026-11-22",
       }}
     />
 
@@ -66,7 +69,7 @@ const AlMoujGuide = () => (
             Al Mouj Muscat: A Buyer's Guide
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            Updated November 11, 2026 · By Waleed Al Abri, Real Estate Advisor
+            Updated November 22, 2026 · By Waleed Al Abri, Real Estate Advisor
           </p>
           <PublishedInStrip className="mt-2" />
         </div>
@@ -80,8 +83,9 @@ const AlMoujGuide = () => (
               from Muscat airport. Foreigners can buy freehold here.
             </p>
             <p>
-              New apartments start from OMR 69,000 plus VAT. A well-bought unit rents for about 5
-              to 6% a year before costs.
+              New apartments start from OMR 81,000 (Sky Park, developer price list, October 2026).
+              Azura is sold out from the developer. A well-bought unit rents for about 5 to 6% a year
+              before costs.
             </p>
             <p>
               Al Mouj makes sense if you want to live here or rent it out. I would not buy here for
@@ -134,29 +138,42 @@ const AlMoujGuide = () => (
               (never link a developer site). The per-m² figure is our own calculation and says so. */}
           <div className="bg-card border border-gold/60 rounded-lg p-6 mb-6">
             <h3 className="text-xl font-semibold text-foreground mb-1">Al Mouj prices, November 2026</h3>
-            <p className="text-sm text-muted-foreground mb-4">Checked 11 November 2026</p>
+            <p className="text-sm text-muted-foreground mb-4">Checked 22 November 2026</p>
             <ul className="text-muted-foreground space-y-2 [&>li]:pl-[0.56em] [&>li]:-indent-[0.56em]">
               <li>
-                • New apartments (Azura Beach Residences III and IV): <strong>from OMR 69,000 + VAT</strong>{" "}
-                (about $179,500). Source: Al Mouj developer page.
+                • New apartments now: Sky Park (Tathmeer Parks), inside Al Mouj. 1-bedroom{" "}
+                <strong>from OMR 81,000</strong> (about $210,700). Source: developer price list, 10 October 2026.
               </li>
               <li>
-                • Smallest apartment in the Azura III and IV brochures: 1-bedroom, 62 to 63 m² inside,
-                70 to 71 m² in total. Source: Al Mouj brochures, February 2026.
+                • Azura Beach Residences: all phases are <strong>sold out from the developer</strong>{" "}
+                (Al Mouj sales, 22 November 2026). Only resale is left.
               </li>
               <li>
-                • If the from-price is for that smallest unit, it is about <strong>OMR 1,100 per m²</strong>{" "}
-                of inside area, or about OMR 980 per m² of total area. This is my calculation, not a
-                developer figure.
+                • For history: Azura III and IV launched in February 2026 from OMR 69,000 + VAT. Its
+                smallest 1-bedroom was 62 to 63 m² inside, so about OMR 1,100 per m² of inside area. This
+                is my calculation, not a developer figure.
               </li>
-              <li>• The developer does not publish a price for each unit. Ask me for the units that are free now.</li>
+              <li>• Developers do not publish a price for each unit. Ask me for the units that are free now.</li>
             </ul>
           </div>
           <div className="space-y-6">
             <div className="bg-card border border-border rounded-lg p-6">
               <h3 className="text-xl font-semibold text-foreground mb-3">New apartments, from the developer</h3>
               <ul className="text-muted-foreground space-y-2 [&>li]:pl-[0.56em] [&>li]:-indent-[0.56em]">
-                <li>• Azura Beach Residences III and IV: from OMR 69,000 plus VAT (launched February 2026).</li>
+                <li>
+                  • Sky Park (Tathmeer Parks), by Tathmeer Properties inside Al Mouj: 2 towers, 282 units,
+                  1 to 3 bedrooms, plus chalets and garden units. Off-plan, handover end of 2029. From OMR
+                  81,000 (developer price list, October 2026). Freehold, in the ITC (
+                  <a href="https://www.muscatdaily.com/2025/10/25/tathmeer-al-mouj-sign-deal-to-develop-premium-freehold-residential-destination/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    Muscat Daily, October 2025
+                  </a>
+                  ).
+                </li>
+                <li>
+                  • Azura Beach Residences, all phases: sold out from the developer (Al Mouj sales, 22
+                  November 2026). Resale only. Phase III and IV launched in February 2026 from OMR 69,000
+                  plus VAT.
+                </li>
                 <li>• Golf Links sold out in 2024. Its page still shows "from 77,000", but that is not a live offer.</li>
                 <li>• For comparison, Azura Phase II started at OMR 88,000 plus VAT in October 2025.</li>
               </ul>
@@ -201,8 +218,8 @@ const AlMoujGuide = () => (
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p>I have not seen evidence of fast price growth in Al Mouj.</p>
             <p>
-              The newest phase, Azura III and IV, starts lower than the phase before it: 69,000 plus
-              VAT against 88,000 plus VAT. These are different buildings, so it is not a price drop.
+              The last Azura phase, III and IV (now sold out), started lower than the phase before it:
+              69,000 plus VAT against 88,000 plus VAT. These are different buildings, so it is not a price drop.
               But it is not a sign of rising prices either.
             </p>
             <p>

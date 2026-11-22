@@ -48,6 +48,9 @@ type Project = {
   whoCanBuy: string;
   whoSource: { label: string; href?: string };
   handover?: string;
+  soldOut?: string; // shown instead of the price; the card stays so old links (#anchor, ads, ChatGPT) still land
+  ask?: string; // WhatsApp pre-fill; default = "what is today's price for <name>?"
+  askLabel?: string;
 };
 
 type Area = { id: string; name: string; note: string; guide?: { label: string; href: string }; projects: Project[] };
@@ -60,14 +63,18 @@ const areas: Area[] = [
     guide: { label: "Al Mouj guide", href: "/al-mouj-guide" },
     projects: [
       {
-        name: "Azura Beach Residences III & IV",
-        by: "Al Mouj Muscat (developer)",
-        unit: "Apartments, unit type not stated",
-        price: "from 69,000 + VAT",
-        date: "live 8 Nov 2026",
-        priceSource: { label: "developer page" },
-        whoCanBuy: "Freehold, all nationalities",
-        whoSource: { label: "developer press release (Zawya)", href: "https://www.zawya.com/en/press-release/companies-news/al-mouj-muscat-expands-its-best-selling-oceanfront-portfolio-with-final-release-of-azura-beach-residences-iii-and-iv-361251" },
+        // 22 Nov 2026 (Waleed): price shown from Tathmeer's price list of 10 Oct 2026, plain text, no unit prices.
+        // Who-can-buy = Oct 2025 press. Escrow: the contract names no escrow account, so the card says nothing about it.
+        name: "Sky Park (Tathmeer Parks)",
+        by: "Tathmeer Properties, inside Al Mouj Muscat",
+        unit: "1-bedroom (also 2 and 3 bedrooms, chalets, garden units)",
+        price: "from 81,000",
+        date: "10 Oct 2026 (developer price list)",
+        priceSource: { label: "developer price list" },
+        whoCanBuy: "Freehold, in the Al Mouj ITC, for local and foreign buyers",
+        whoSource: { label: "Muscat Daily", href: "https://www.muscatdaily.com/2025/10/25/tathmeer-al-mouj-sign-deal-to-develop-premium-freehold-residential-destination/" },
+        handover: "end of 2029",
+        ask: "Hi Waleed, I'm interested in Sky Park in Al Mouj.",
       },
       {
         name: "Vistal by Victoria Swarovski",
@@ -79,6 +86,21 @@ const areas: Area[] = [
         whoCanBuy: "Freehold, with residency for foreign buyers",
         whoSource: { label: "Oman Observer", href: "https://www.omanobserver.om/article/1180942/business/first-victoria-swarovski-branded-residential-project-launched-at-al-mouj-muscat" },
         handover: "Q4 2029",
+      },
+      {
+        // 22 Nov 2026: Al Mouj sales (voice note to Waleed): every Azura phase (1–4) is sold out from the developer.
+        // Card kept (ads, ChatGPT and old links use its #anchor); price shown as launch history only.
+        name: "Azura Beach Residences III & IV",
+        by: "Al Mouj Muscat (developer)",
+        unit: "Apartments",
+        price: "from 69,000 + VAT",
+        date: "Feb 2026 launch price",
+        priceSource: { label: "developer page" },
+        whoCanBuy: "Freehold, all nationalities",
+        whoSource: { label: "developer press release (Zawya)", href: "https://www.zawya.com/en/press-release/companies-news/al-mouj-muscat-expands-its-best-selling-oceanfront-portfolio-with-final-release-of-azura-beach-residences-iii-and-iv-361251" },
+        soldOut: "Sold out from the developer (Al Mouj sales, 22 Nov 2026). Resale only.",
+        ask: "Hi Waleed, are there Azura resale units in Al Mouj?",
+        askLabel: "Ask about Azura resale on WhatsApp",
       },
     ],
   },
@@ -264,7 +286,7 @@ const areas: Area[] = [
   },
 ];
 
-const count = areas.reduce((n, a) => n + a.projects.length, 0);
+const count = areas.reduce((n, a) => n + a.projects.filter((p) => !p.soldOut).length, 0);
 
 const sources = [
   { label: "Royal Decree 12/2006, ownership in Integrated Tourism Complexes (Ministry of Housing)", href: "https://www.housing.gov.om/cmsapi/files/content/Royal%20Decree%20-%20Real%20Estate%20Ownership%20Act%20for%20the%20Integrated%20Tourism%20Complexes.pdf" },
@@ -278,7 +300,7 @@ const articleJsonLd = {
   headline: "Property for Sale in Oman for Foreigners: Projects You Can Buy, With Prices",
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-10-17",
-  dateModified: "2026-11-08",
+  dateModified: "2026-11-22",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
 };
@@ -292,8 +314,8 @@ const usd = (price: string) => {
   return `about $${n.toLocaleString("en-US")}`;
 };
 
-const askLink = (project: string) =>
-  WA + encodeURIComponent(`Hi Waleed, what is today's price for ${project}?`);
+const askLink = (project: string, ask?: string) =>
+  WA + encodeURIComponent(ask ?? `Hi Waleed, what is today's price for ${project}?`);
 
 // Lowest-price entry, shown right under the short answer (Waleed, 31 Oct 2026). Read from the list itself,
 // so the box can never show a different price from the card. If Opal sells out or is removed, the box disappears.
@@ -306,7 +328,7 @@ const lowest = areas.flatMap((a) => a.projects.map((p) => ({ ...p, areaId: a.id,
 // A project that is removed from the list drops out of the rows by itself.
 const quickRows = [
   { name: "Opal Residence", unit: "Studio", vat: "+ VAT" },
-  { name: "Azura Beach Residences III & IV", unit: "Apartment", vat: "+ VAT" },
+  { name: "Sky Park (Tathmeer Parks)", unit: "1-bedroom", vat: "" },
   { name: "Solaris", unit: "2-bedroom", vat: "" },
 ].flatMap((q) => {
   const area = areas.find((a) => a.projects.some((p) => p.name === q.name));
@@ -316,7 +338,9 @@ const quickRows = [
   const checked = p.date.match(/\d{1,2} \w{3} \d{4}/)?.[0] ?? "";
   return [{ ...q, areaName: area.name.replace(" Muscat", ""), amount, dollars: usd(p.price), checked }];
 });
-const quickDates = [...new Set(quickRows.map((r) => r.checked).filter(Boolean))].join(" and ");
+const quickDateList = [...new Set(quickRows.map((r) => r.checked).filter(Boolean))];
+const quickDates =
+  quickDateList.length > 1 ? `${quickDateList.slice(0, -1).join(", ")} and ${quickDateList[quickDateList.length - 1]}` : quickDateList[0] ?? "";
 
 const PropertyForForeigners = () => (
   <div className="dark min-h-screen bg-luxury-dark text-foreground">
@@ -352,7 +376,7 @@ const PropertyForForeigners = () => (
             Property in Oman You Can Buy as a Foreigner: Projects and Prices
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            Updated November 8, 2026 · By Waleed Al Abri, Real Estate Advisor
+            Updated November 22, 2026 · By Waleed Al Abri, Real Estate Advisor
           </p>
           {quickRows.length > 0 && (
             <div className="mb-6">
@@ -519,10 +543,22 @@ const PropertyForForeigners = () => (
                 <article key={p.name} id={slugOf(p.name)} className="bg-card border border-border rounded-lg p-5 flex flex-col scroll-mt-24">
                   <h3 className="text-lg font-semibold text-foreground">{p.name}</h3>
                   <p className="text-sm text-muted-foreground mb-3">{p.by}</p>
-                  <p className="text-2xl font-bold text-gold leading-tight">
-                    {p.price.startsWith("from ") ? `From OMR ${p.price.slice(5)}` : `OMR ${p.price}`}
-                  </p>
-                  {usd(p.price) && <p className="text-sm text-muted-foreground">({usd(p.price)})</p>}
+                  {p.soldOut ? (
+                    <>
+                      <p className="text-2xl font-bold text-foreground leading-tight">Sold out</p>
+                      <p className="text-sm text-muted-foreground">{p.soldOut}</p>
+                      <p className="text-sm text-muted-foreground">
+                        Launch price: {p.price.startsWith("from ") ? `from OMR ${p.price.slice(5)}` : `OMR ${p.price}`}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-2xl font-bold text-gold leading-tight">
+                        {p.price.startsWith("from ") ? `From OMR ${p.price.slice(5)}` : `OMR ${p.price}`}
+                      </p>
+                      {usd(p.price) && <p className="text-sm text-muted-foreground">({usd(p.price)})</p>}
+                    </>
+                  )}
                   <p className="text-sm text-muted-foreground mb-3">{p.unit}</p>
                   <dl className="text-sm space-y-1.5 mb-4">
                     <div>
@@ -552,12 +588,12 @@ const PropertyForForeigners = () => (
                     )}
                   </dl>
                   <a
-                    href={askLink(p.name)}
+                    href={askLink(p.name, p.ask)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-auto inline-flex items-center justify-center min-h-[44px] rounded-md border border-[#25D366]/60 px-4 text-sm font-semibold text-foreground hover:bg-[#25D366] hover:text-[#0B141A] transition-colors"
                   >
-                    Ask about {p.name} on WhatsApp
+                    {p.askLabel ?? `Ask about ${p.name} on WhatsApp`}
                   </a>
                 </article>
               ))}

@@ -48,6 +48,9 @@ type Project = {
   whoCanBuy: string;
   whoSource: { label: string; href?: string };
   handover?: string;
+  soldOut?: string; // shown instead of the price; card kept so old links still land on its #anchor
+  ask?: string; // WhatsApp pre-fill override
+  askLabel?: string;
 };
 
 type Area = { id: string; name: string; note: string; projects: Project[] };
@@ -59,16 +62,17 @@ const areas: Area[] = [
     note: "مجمع سياحي متكامل (ITC) قرب مطار مسقط. مبني ومسكون، وفيه مارينا وملعب غولف.",
     projects: [
       {
-        name: "Azura Beach Residences III & IV",
-        by: "الموج مسقط (المطوّر)",
-        unit: "شقق، نوع الوحدة غير مذكور",
+        // 22 Nov 2026: same facts as the English card (Tathmeer price list 10 Oct 2026; Muscat Daily 25 Oct 2025). No escrow claim.
+        name: "Sky Park (Tathmeer Parks)",
+        by: "تثمير العقارية، داخل الموج مسقط",
+        unit: "غرفة نوم واحدة (وأيضاً غرفتان وثلاث، شاليهات، ووحدات بحديقة)",
         from: true,
-        amount: "69,000",
-        priceNote: "+ ضريبة القيمة المضافة",
-        date: "على الصفحة يوم 8 نوفمبر 2026",
-        priceSource: { label: "صفحة المطوّر" },
-        whoCanBuy: "تملك حر، لكل الجنسيات",
-        whoSource: { label: "بيان صحفي من المطوّر (Zawya)", href: "https://www.zawya.com/en/press-release/companies-news/al-mouj-muscat-expands-its-best-selling-oceanfront-portfolio-with-final-release-of-azura-beach-residences-iii-and-iv-361251" },
+        amount: "81,000",
+        date: "10 أكتوبر 2026 (قائمة أسعار المطوّر)",
+        priceSource: { label: "قائمة أسعار المطوّر" },
+        whoCanBuy: "تملك حر داخل مجمع الموج (ITC)، للمشترين من داخل عُمان وخارجها",
+        whoSource: { label: "Muscat Daily", href: "https://www.muscatdaily.com/2025/10/25/tathmeer-al-mouj-sign-deal-to-develop-premium-freehold-residential-destination/" },
+        handover: "نهاية 2029",
       },
       {
         name: "Vistal by Victoria Swarovski",
@@ -81,6 +85,22 @@ const areas: Area[] = [
         whoCanBuy: "تملك حر، مع إقامة للمشتري الأجنبي",
         whoSource: { label: "Oman Observer", href: "https://www.omanobserver.om/article/1180942/business/first-victoria-swarovski-branded-residential-project-launched-at-al-mouj-muscat" },
         handover: "الربع الرابع 2029",
+      },
+      {
+        // 22 Nov 2026: Al Mouj sales — all Azura phases sold out from the developer. Launch price kept as history.
+        name: "Azura Beach Residences III & IV",
+        by: "الموج مسقط (المطوّر)",
+        unit: "شقق",
+        from: true,
+        amount: "69,000",
+        priceNote: "+ ضريبة القيمة المضافة",
+        date: "سعر الإطلاق، فبراير 2026",
+        priceSource: { label: "صفحة المطوّر" },
+        whoCanBuy: "تملك حر، لكل الجنسيات",
+        whoSource: { label: "بيان صحفي من المطوّر (Zawya)", href: "https://www.zawya.com/en/press-release/companies-news/al-mouj-muscat-expands-its-best-selling-oceanfront-portfolio-with-final-release-of-azura-beach-residences-iii-and-iv-361251" },
+        soldOut: "نفدت من المطوّر (مبيعات الموج، 22 نوفمبر 2026). المتاح فقط إعادة بيع.",
+        ask: "مرحبا وليد، هل في شقق Azura إعادة بيع في الموج؟",
+        askLabel: "اسأل عن إعادة بيع Azura على واتساب",
       },
     ],
   },
@@ -271,7 +291,7 @@ const areas: Area[] = [
   },
 ];
 
-const count = areas.reduce((n, a) => n + a.projects.length, 0);
+const count = areas.reduce((n, a) => n + a.projects.filter((p) => !p.soldOut).length, 0);
 
 const sources = [
   { label: "المرسوم السلطاني 12/2006، التملك في المجمعات السياحية المتكاملة (وزارة الإسكان)", href: "https://www.housing.gov.om/cmsapi/files/content/Royal%20Decree%20-%20Real%20Estate%20Ownership%20Act%20for%20the%20Integrated%20Tourism%20Complexes.pdf" },
@@ -285,13 +305,13 @@ const articleJsonLd = {
   headline: "عقارات في عُمان يمكن للأجنبي شراؤها: المشاريع والأسعار",
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-10-21",
-  dateModified: "2026-11-08",
+  dateModified: "2026-11-22",
   inLanguage: "ar",
   publisher: { "@type": "Organization", name: "Waleed Property" },
 };
 
-const askLink = (project: string) =>
-  WA + encodeURIComponent(`مرحبا وليد، حاب أعرف عن ${project}. ميزانيتي: ... جنسيتي: ...`);
+const askLink = (project: string, ask?: string) =>
+  WA + encodeURIComponent(ask ?? `مرحبا وليد، حاب أعرف عن ${project}. ميزانيتي: ... جنسيتي: ...`);
 
 const PropertyForForeignersAr = () => (
   <div className="dark min-h-screen bg-luxury-dark text-foreground">
@@ -329,7 +349,7 @@ const PropertyForForeignersAr = () => (
             عقارات في عُمان يمكن للأجنبي شراؤها: المشاريع والأسعار
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            الأسعار من صفحات تم التحقق منها في 8 نوفمبر 2026 · وليد العبري، مستشار عقاري
+            آخر تحديث 22 نوفمبر 2026 · وليد العبري، مستشار عقاري
           </p>
           <PublishedInStrip className="mt-2" />
         </div>
@@ -424,14 +444,27 @@ const PropertyForForeignersAr = () => (
                     {p.name}
                   </h3>
                   <p className="text-sm text-muted-foreground mb-3">{p.by}</p>
-                  <p className="text-2xl font-bold text-gold leading-tight">
-                    {p.from ? "يبدأ من " : ""}
-                    {p.amount} ر.ع.
-                  </p>
-                  <p className="text-sm text-muted-foreground" dir="ltr" style={{ textAlign: "right" }}>
-                    (≈ ${(Math.round((Number(p.amount.replace(/,/g, "")) * 2.6008) / 100) * 100).toLocaleString("en-US")})
-                  </p>
-                  {p.priceNote && <p className="text-sm text-muted-foreground">{p.priceNote}</p>}
+                  {p.soldOut ? (
+                    <>
+                      <p className="text-2xl font-bold text-foreground leading-tight">نفدت</p>
+                      <p className="text-sm text-muted-foreground">{p.soldOut}</p>
+                      <p className="text-sm text-muted-foreground">
+                        سعر الإطلاق: {p.from ? "يبدأ من " : ""}
+                        {p.amount} ر.ع. {p.priceNote ?? ""}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                    <p className="text-2xl font-bold text-gold leading-tight">
+                      {p.from ? "يبدأ من " : ""}
+                      {p.amount} ر.ع.
+                    </p>
+                    <p className="text-sm text-muted-foreground" dir="ltr" style={{ textAlign: "right" }}>
+                      (≈ ${(Math.round((Number(p.amount.replace(/,/g, "")) * 2.6008) / 100) * 100).toLocaleString("en-US")})
+                    </p>
+                    {p.priceNote && <p className="text-sm text-muted-foreground">{p.priceNote}</p>}
+                    </>
+                  )}
                   <p className="text-sm text-muted-foreground mb-3">{p.unit}</p>
                   <dl className="text-sm space-y-1.5 mb-4">
                     <div>
@@ -461,12 +494,12 @@ const PropertyForForeignersAr = () => (
                     )}
                   </dl>
                   <a
-                    href={askLink(p.name)}
+                    href={askLink(p.name, p.ask)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-auto inline-flex items-center justify-center min-h-[44px] rounded-md border border-[#25D366]/60 px-4 text-sm font-semibold text-foreground hover:bg-[#25D366] hover:text-[#0B141A] transition-colors"
                   >
-                    اسأل عن هذا المشروع على واتساب
+                    {p.askLabel ?? "اسأل عن هذا المشروع على واتساب"}
                   </a>
                 </article>
               ))}
@@ -518,7 +551,7 @@ const PropertyForForeignersAr = () => (
             ))}
           </ol>
           <p className="text-sm text-muted-foreground mt-4">
-            مصدر السعر والملكية لكل مشروع موجود على بطاقته. تم التحقق في 8 نوفمبر 2026. إذا رأيت
+            مصدر السعر والملكية لكل مشروع موجود على بطاقته. آخر تحديث 22 نوفمبر 2026. إذا رأيت
             سعراً خاطئاً أو قديماً، أخبرني على واتساب وسأتحقق منه.
           </p>
         </div>

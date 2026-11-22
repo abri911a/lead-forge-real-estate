@@ -20,7 +20,7 @@ const FAQ = () => {
     },
     {
       question: "What is the minimum investment required for Oman property?",
-      answer: "There is no single minimum. It depends on the area and the project. As examples with public prices: new Al Mouj apartments start from OMR 69,000 plus VAT (Azura III and IV, February 2026), and a Wadi Zaha studio in Sultan Haitham City was OMR 54,705 for 54 m2 in September 2026. Golden Residency needs OMR 200,000."
+      answer: "There is no single minimum. It depends on the area and the project. As examples with public prices: a studio at Opal Residence (Muscat Hills) was from OMR 44,645 plus VAT on the developer page in November 2026, and a Wadi Zaha studio in Sultan Haitham City was OMR 54,705 for 54 m2 in September 2026. Golden Residency needs OMR 200,000."
     },
     {
       question: "What rental yields can I expect from Oman properties?",
