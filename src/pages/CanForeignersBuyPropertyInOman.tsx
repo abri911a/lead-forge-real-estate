@@ -113,7 +113,7 @@ const CanForeignersBuyPropertyInOman = () => {
       <main className="pt-8 pb-16 md:py-20 bg-luxury-dark">
         <div className="container mx-auto px-4 max-w-4xl [&_p]:max-w-[65ch] [&_li]:max-w-[65ch] [&_strong]:text-foreground">
           <div className="mb-8">
-            <h1 className="text-4xl md:text-5xl font-bold text-gold mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               Can Foreigners Buy Property in Oman? A 2026 Guide
             </h1>
             <p className="text-sm text-muted-foreground mb-4">
@@ -463,7 +463,7 @@ const CanForeignersBuyPropertyInOman = () => {
 
           {/* CTA */}
           <div className="bg-card border border-gold/30 rounded-lg p-6 md:p-8">
-            <h2 className="text-2xl font-bold text-gold mb-4">
+            <h2 className="text-2xl font-bold text-foreground mb-4">
               Talk to an Oman property advisor
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">

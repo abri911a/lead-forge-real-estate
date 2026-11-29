@@ -314,6 +314,17 @@ const usd = (price: string) => {
   return `about $${n.toLocaleString("en-US")}`;
 };
 
+// One price format (unslop fix 5, 29 Nov 2026): the big figure is only "From OMR 69,000" or "OMR 78,555".
+// Any VAT wording moves to the grey line under it, next to the dollar figure, so the figure never wraps on a phone.
+const splitPrice = (price: string) => {
+  const from = price.startsWith("from ");
+  const amount = price.match(/[\d,]+/)?.[0] ?? price;
+  const rest = price.replace(/^from /, "").replace(amount, "").replace(/[()]/g, "").trim();
+  const vat = rest === "+ VAT" ? "plus VAT" : rest;
+  return { figure: `${from ? "From " : ""}OMR ${amount}`, vat };
+};
+const priceNote = (price: string, vat?: string) => [usd(price), vat].filter(Boolean).join(" · ");
+
 const askLink = (project: string, ask?: string) =>
   WA + encodeURIComponent(ask ?? `Hi Waleed, what is today's price for ${project}?`);
 
@@ -372,7 +383,7 @@ const PropertyForForeigners = () => (
               اقرأ بالعربية
             </a>
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-gold mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Property in Oman You Can Buy as a Foreigner: Projects and Prices
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
@@ -395,11 +406,11 @@ const PropertyForForeigners = () => (
                         <span className="block truncate text-sm text-muted-foreground leading-snug">{r.name}</span>
                       </span>
                       <span className="shrink-0 text-right whitespace-nowrap">
-                        <span className="block font-bold text-gold leading-snug">
+                        <span className="block font-bold text-gold leading-snug tabular-nums">
                           OMR {r.amount}
                           {r.vat && <span className="text-sm font-normal text-muted-foreground"> {r.vat}</span>}
                         </span>
-                        <span className="block text-sm text-muted-foreground leading-snug">{r.dollars}</span>
+                        <span className="block text-sm text-muted-foreground leading-snug tabular-nums">{r.dollars}</span>
                       </span>
                     </a>
                   </li>
@@ -439,16 +450,15 @@ const PropertyForForeigners = () => (
 
         {lowest && (
           <div className="bg-card border border-gold/60 rounded-lg p-6 mb-12">
-            <p className="text-gold text-sm font-semibold uppercase tracking-wide mb-1">Lowest entry price on this page</p>
             <h2 className="text-2xl font-bold text-foreground">{lowest.name}</h2>
+            <p className="text-foreground">The lowest entry price on this page.</p>
             <p className="text-sm text-muted-foreground">
               {lowest.by} · {lowest.areaName}
             </p>
-            <p className="text-3xl font-bold text-gold leading-tight mt-2">
-              {lowest.price.startsWith("from ") ? `From OMR ${lowest.price.slice(5)}` : `OMR ${lowest.price}`}{" "}
-              <span className="text-base font-normal text-muted-foreground">+ VAT</span>
+            <p className="text-3xl font-bold text-gold leading-tight mt-2 tabular-nums whitespace-nowrap">
+              {splitPrice(lowest.price).figure}
             </p>
-            <p className="text-sm text-muted-foreground">({usd(lowest.price)})</p>
+            <p className="text-sm text-muted-foreground tabular-nums">{priceNote(lowest.price, splitPrice(lowest.price).vat || "plus VAT")}</p>
             <p className="text-foreground mt-3">
               Studio. {lowest.whoCanBuy}. Handover {lowest.handover}.
             </p>
@@ -459,11 +469,12 @@ const PropertyForForeigners = () => (
             <div className="flex flex-wrap gap-3 mt-4">
               <a
                 href={askLink(lowest.name)}
+                aria-label={`Ask about ${lowest.name} on WhatsApp`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center min-h-[44px] rounded-md bg-[#25D366] px-5 text-sm font-semibold text-[#0B141A] hover:bg-[#1ebe5b] transition-colors"
               >
-                Ask about {lowest.name} on WhatsApp
+                Ask about this project on WhatsApp
               </a>
               <a href={`#${lowest.areaId}`} className={`${linkClass} inline-flex items-center min-h-[44px] text-sm`}>
                 See all projects in {lowest.areaName}
@@ -553,10 +564,12 @@ const PropertyForForeigners = () => (
                     </>
                   ) : (
                     <>
-                      <p className="text-2xl font-bold text-gold leading-tight">
-                        {p.price.startsWith("from ") ? `From OMR ${p.price.slice(5)}` : `OMR ${p.price}`}
+                      <p className="text-2xl font-bold text-gold leading-tight tabular-nums whitespace-nowrap">
+                        {splitPrice(p.price).figure}
                       </p>
-                      {usd(p.price) && <p className="text-sm text-muted-foreground">({usd(p.price)})</p>}
+                      {priceNote(p.price, splitPrice(p.price).vat) && (
+                        <p className="text-sm text-muted-foreground tabular-nums">{priceNote(p.price, splitPrice(p.price).vat)}</p>
+                      )}
                     </>
                   )}
                   <p className="text-sm text-muted-foreground mb-3">{p.unit}</p>
@@ -589,11 +602,12 @@ const PropertyForForeigners = () => (
                   </dl>
                   <a
                     href={askLink(p.name, p.ask)}
+                    aria-label={p.askLabel ?? `Ask about ${p.name} on WhatsApp`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-auto inline-flex items-center justify-center min-h-[44px] rounded-md border border-[#25D366]/60 px-4 text-sm font-semibold text-foreground hover:bg-[#25D366] hover:text-[#0B141A] transition-colors"
                   >
-                    {p.askLabel ?? `Ask about ${p.name} on WhatsApp`}
+                    {p.askLabel ?? "Ask about this project on WhatsApp"}
                   </a>
                 </article>
               ))}

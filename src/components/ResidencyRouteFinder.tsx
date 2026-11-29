@@ -173,9 +173,6 @@ const ResidencyRouteFinder = () => {
 
   return (
     <div className="mb-12">
-      <p className="text-gold text-sm font-semibold uppercase tracking-wide mb-1">
-        Route finder
-      </p>
       <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
         Which residency does your purchase give you?
       </h2>

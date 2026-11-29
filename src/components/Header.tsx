@@ -1,10 +1,8 @@
 import { Menu, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useLocation } from "react-router-dom";
-import { Instagram } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const GET_STARTED_WHATSAPP = `https://wa.me/96879136646?text=${encodeURIComponent(
+const ASK_WHATSAPP = `https://wa.me/96879136646?text=${encodeURIComponent(
   "Hi Waleed, what property can I buy in Oman?",
 )}`;
 
@@ -18,41 +16,10 @@ const NAV_LINKS = [
 ];
 
 const Header = () => {
-  const isHome = useLocation().pathname === "/";
   return (
     <header className="sticky top-0 z-50 bg-luxury-dark/95 backdrop-blur-sm border-b border-warmGray">
       <div className="container mx-auto px-4">
-        {/* Top bar with contact info */}
-        <div className="hidden md:flex items-center justify-between py-2 text-sm border-b border-warmGray">
-          <div className="flex items-center gap-4">
-            <a href="tel:+96879136646" className="flex items-center gap-2 text-muted-foreground hover:text-gold transition-colors">
-              <Phone className="h-4 w-4" />
-              <span>+968 79136646</span>
-            </a>
-            <a
-              href="https://www.instagram.com/waleedvlogs.om/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Follow @waleedvlogs.om on Instagram"
-              className="flex items-center gap-2 text-muted-foreground hover:text-gold transition-colors"
-            >
-              <Instagram className="h-4 w-4" />
-              <span className="hidden sm:inline">@waleedvlogs.om</span>
-            </a>
-          </div>
-          <div className="hidden md:block">
-            {/* "/#properties", not "#properties": the section exists only on the home page */}
-            <Button
-              asChild
-              size="sm"
-              variant="outline"
-              className="border-gold text-gold hover:bg-gold hover:text-luxury-dark"
-            >
-              <a href="/#properties">Schedule Viewing</a>
-            </Button>
-          </div>
-        </div>
-
+        {/* One row, one action (unslop fix 15, 29 Nov 2026). Phone and Instagram live in the footer and the phone menu. */}
         {/* Main navigation */}
         <nav className="flex items-center justify-between gap-2 sm:gap-3 py-3 md:py-4">
           <a href="/" className="font-display text-sm min-[360px]:text-base sm:text-2xl font-semibold tracking-[0.04em] text-gold whitespace-nowrap">
@@ -63,34 +30,19 @@ const Header = () => {
             {NAV_LINKS.map((l) => (
               <li key={l.href}><a href={l.href} className="text-foreground hover:text-gold transition-colors">{l.label}</a></li>
             ))}
-            {/* No contact section exists on the site; WhatsApp is the contact channel (counted as whatsapp_tap) */}
-            <li><a href={CONTACT_WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-gold transition-colors">Ask Waleed</a></li>
           </ul>
 
           <div className="flex items-center gap-0.5 sm:gap-1">
-          {isHome ? (
-            <Button
-              className="bg-gold text-luxury-dark hover:bg-gold-light h-9 px-2.5 min-[360px]:px-3 sm:h-10 sm:px-4"
-              onClick={() => {
-                const propertiesSection = document.getElementById("properties");
-                if (propertiesSection) {
-                  propertiesSection.scrollIntoView({
-                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                    block: "start",
-                  });
-                }
-              }}
-            >
-              Get Started
-            </Button>
-          ) : (
-            // #properties exists only on the home page; elsewhere the button used to do nothing
-            <Button asChild className="bg-gold text-luxury-dark hover:bg-gold-light h-9 px-2.5 min-[360px]:px-3 sm:h-10 sm:px-4">
-              <a href={GET_STARTED_WHATSAPP} target="_blank" rel="noopener noreferrer">
-                Get Started
-              </a>
-            </Button>
-          )}
+          {/* WhatsApp is the contact channel (counted as whatsapp_tap). Outline, not filled: the filled gold button on each screen belongs to the page. */}
+          <Button
+            asChild
+            variant="outline"
+            className="border-gold text-gold bg-transparent hover:bg-gold hover:text-luxury-dark h-9 px-2.5 min-[360px]:px-3 sm:h-10 sm:px-4"
+          >
+            <a href={ASK_WHATSAPP} target="_blank" rel="noopener noreferrer">
+              Ask on WhatsApp
+            </a>
+          </Button>
 
           {/* Below lg the link row is hidden (at 768 it pushed Get Started off-screen), so this is the way to reach the links */}
           <Sheet>
