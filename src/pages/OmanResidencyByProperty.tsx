@@ -146,6 +146,7 @@ const OmanResidencyByProperty = () => {
 
           <WhatsAppOfferBox
             showPublications
+            showCallbackForm
             heading="Want a property that gives residency?"
             body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects that qualify for residency. You pay me nothing. The developer pays my commission."
             message="Hi Waleed, which property can give me residency in Oman?"

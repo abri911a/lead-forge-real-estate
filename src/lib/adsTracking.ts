@@ -79,6 +79,14 @@ function withRef(href: string, ref: string) {
   }
 }
 
+// For other site events (the callback form). Same paid/organic definition as the WhatsApp tap, and no Ads conversion.
+export function trackSiteEvent(name: string) {
+  const paid = isPaidSession();
+  const source = (paid ? PAID_REF_NAME : storedSource()) || "none";
+  gtag("event", name, { page_path: window.location.pathname, traffic: paid ? "paid" : "organic", source });
+  return { traffic: paid ? "paid" : "organic", source };
+}
+
 export function initAdsTracking() {
   if (typeof window === "undefined") return;
   rememberPaidClick();
