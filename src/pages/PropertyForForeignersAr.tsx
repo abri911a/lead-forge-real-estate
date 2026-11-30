@@ -72,7 +72,7 @@ const areas: Area[] = [
         priceSource: { label: "قائمة أسعار المطوّر" },
         whoCanBuy: "تملك حر داخل مجمع الموج (ITC)، للمشترين من داخل عُمان وخارجها",
         whoSource: { label: "Muscat Daily", href: "https://www.muscatdaily.com/2025/10/25/tathmeer-al-mouj-sign-deal-to-develop-premium-freehold-residential-destination/" },
-        handover: "نهاية 2029",
+        handover: "منتصف 2029 (مبيعات المطوّر)",
       },
       {
         name: "Vistal by Victoria Swarovski",
@@ -273,7 +273,7 @@ const areas: Area[] = [
         priceSource: { label: "ISKAN", href: "https://iskanco.com/property/yenaier-building-101-studio-l2-sd-01/" },
         whoCanBuy: "موصوف بأنه مفتوح لكل الجنسيات (الصحافة). الملكية: انظر الملاحظة",
         whoSource: { label: "Gulf News", href: "https://gulfnews.com/world/gulf/adante-realty-launches-yenaier-residences-in-oman-1.500017306" },
-        handover: "النصف الثاني من 2027 (وسيط)",
+        handover: "يونيو 2029 (مبيعات المطوّر، 5 نوفمبر 2026)",
       },
       {
         name: "Sarooj Oasis – Azha",

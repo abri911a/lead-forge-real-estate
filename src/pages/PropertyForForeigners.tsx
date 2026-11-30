@@ -73,7 +73,7 @@ const areas: Area[] = [
         priceSource: { label: "developer price list" },
         whoCanBuy: "Freehold, in the Al Mouj ITC, for local and foreign buyers",
         whoSource: { label: "Muscat Daily", href: "https://www.muscatdaily.com/2025/10/25/tathmeer-al-mouj-sign-deal-to-develop-premium-freehold-residential-destination/" },
-        handover: "end of 2029",
+        handover: "mid-2029 (developer sales)",
         ask: "Hi Waleed, I'm interested in Sky Park in Al Mouj.",
       },
       {
@@ -268,7 +268,7 @@ const areas: Area[] = [
         priceSource: { label: "ISKAN", href: "https://iskanco.com/property/yenaier-building-101-studio-l2-sd-01/" },
         whoCanBuy: "Described as open to all nationalities (press). Title: see note",
         whoSource: { label: "Gulf News", href: "https://gulfnews.com/world/gulf/adante-realty-launches-yenaier-residences-in-oman-1.500017306" },
-        handover: "second half of 2027 (broker)",
+        handover: "June 2029 (developer sales, 5 Nov 2026)",
       },
       {
         name: "Sarooj Oasis – Azha",
@@ -632,7 +632,12 @@ const PropertyForForeigners = () => (
                 Residency by property
               </a>
             </li>
-            <li>Ask for today's price and the payment plan. Many prices here are a few months old.</li>
+            <li>
+              Ask for today's price and the payment plan. Many prices here are a few months old.{" "}
+              <a href="/oman-off-plan-payment-plans" className={linkClass}>
+                Payment plans in rials
+              </a>
+            </li>
           </ol>
           <p className="text-muted-foreground mt-4 leading-relaxed">
             How prices moved from 2025 to 2026:{" "}
