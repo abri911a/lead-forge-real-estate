@@ -7,7 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import WhatsAppOfferBox from "@/components/WhatsAppOfferBox";
 import AuthorProfile from "@/components/AuthorProfile";
 import SeoHead from "@/components/SeoHead";
-import { Button } from "@/components/ui/button";
+import { MessageCircle } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -279,11 +279,10 @@ const OmanOffPlanPaymentPlans = () => {
               By Waleed Al Abri, real estate advisor in Muscat. Each plan shows the date of its source. Web sources
               checked 30 November 2026.
             </p>
-            <PublishedInStrip className="mt-2" />
           </div>
 
           {/* Snippet box */}
-          <div className="bg-card border border-gold/30 rounded-lg p-6 mb-12">
+          <div className="bg-card border border-gold/30 rounded-lg p-6 mb-6">
             <p className="text-foreground leading-relaxed">
               On the plans below you pay 10% to 30% of the price at booking and contract. On six of them that is OMR
               8,000 to about 24,000 (about $20,800 to $62,300). One project is almost finished and asks for 40% within
@@ -292,13 +291,15 @@ const OmanOffPlanPaymentPlans = () => {
               figure has its source and date.
             </p>
           </div>
+          <PublishedInStrip className="mb-12" />
 
           {/* The plans */}
           <div className="mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">The 8 plans, in rials</h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
               Each card is one unit or one listed price with a plan I can date. It is not always the cheapest unit in
-              the project. Plans change every month, so read the date.
+              the project. "To start" is the booking payment plus the payment at contract. Plans change every month,
+              so read the date.
             </p>
             <div className="space-y-5">
               {plans.map((p) => (
@@ -316,7 +317,7 @@ const OmanOffPlanPaymentPlans = () => {
                     </div>
                   </div>
                   <dl className="grid gap-x-6 gap-y-3 md:grid-cols-[11rem_1fr] border-t border-border pt-4">
-                    <dt className="text-sm font-medium text-gold">To start: booking and contract (OMR)</dt>
+                    <dt className="text-sm font-medium text-gold">To start (OMR)</dt>
                     <dd className="text-foreground leading-relaxed tabular-nums">{p.first30}</dd>
                     <dt className="text-sm font-medium text-gold">Then (OMR)</dt>
                     <dd className="text-muted-foreground leading-relaxed tabular-nums">{p.then}</dd>
@@ -503,13 +504,15 @@ const OmanOffPlanPaymentPlans = () => {
             <p className="text-muted-foreground leading-relaxed mb-6">
               You pay me nothing. The developer pays my commission.
             </p>
-            <div className="flex">
-              <Button asChild className="bg-gold text-luxury-dark hover:bg-gold-light">
-                <a href={WA_LINK} target="_blank" rel="noopener noreferrer">
-                  Ask on WhatsApp
-                </a>
-              </Button>
-            </div>
+            <a
+              href={WA_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-semibold px-5 py-3 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp focus-visible:ring-offset-2 focus-visible:ring-offset-luxury-dark"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Send on WhatsApp
+            </a>
           </div>
 
           {/* Sources */}
