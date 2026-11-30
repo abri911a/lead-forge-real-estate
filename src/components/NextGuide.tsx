@@ -8,6 +8,7 @@ const GUIDES = [
   { path: "/oman-residency-by-property", title: "Does buying property in Oman give you residency?" },
   { path: "/property-for-sale-in-oman-for-foreigners", title: "Projects you can buy as a foreigner, with prices" },
   { path: "/oman-property-prices-2026", title: "Oman off-plan prices, checked monthly" },
+  { path: "/oman-off-plan-payment-plans", title: "Oman off-plan payment plans, in rials" },
   { path: "/is-off-plan-property-safe-in-oman", title: "Is off-plan property safe in Oman?" },
   { path: "/sultan-haitham-city-guide", title: "Sultan Haitham City: a buyer's guide" },
   { path: "/al-mouj-guide", title: "Al Mouj Muscat: a buyer's guide" },
