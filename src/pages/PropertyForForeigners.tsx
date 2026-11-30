@@ -268,7 +268,7 @@ const areas: Area[] = [
         priceSource: { label: "ISKAN", href: "https://iskanco.com/property/yenaier-building-101-studio-l2-sd-01/" },
         whoCanBuy: "Described as open to all nationalities (press). Title: see note",
         whoSource: { label: "Gulf News", href: "https://gulfnews.com/world/gulf/adante-realty-launches-yenaier-residences-in-oman-1.500017306" },
-        handover: "June 2029 (developer sales, 5 Nov 2026)",
+        handover: "June 2029 (developer sales, 18 Oct 2026)",
       },
       {
         name: "Sarooj Oasis – Azha",

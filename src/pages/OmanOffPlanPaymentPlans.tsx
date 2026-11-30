@@ -24,11 +24,11 @@ import {
 
 const title = "Oman Off-Plan Payment Plans in OMR: 8 Projects, Dated | Waleed Property";
 const description =
-  "What you pay in the first 30 days, each month, at handover and after it, for 8 off-plan projects foreigners can buy in Oman. Figures in OMR, each with its source and date.";
+  "What you pay at booking and contract, each month, at handover and after it, for 8 off-plan projects foreigners can buy in Oman. Figures in OMR, each with its source and date.";
 const canonical = "https://waleedproperty.com/oman-off-plan-payment-plans";
 const ogTitle = "Oman off-plan payment plans in OMR: 8 projects foreigners can buy";
 const ogDescription =
-  "First 30 days, monthly instalments, handover and after. Eight plans in rials, each with its source and date.";
+  "Booking and contract, monthly instalments, handover and after. Eight plans in rials, each with its source and date.";
 
 const WA_MESSAGE = "Hi Waleed, I can pay about ... now and about ... a month. Which payment plan fits?";
 const WA_LINK = `https://wa.me/96879136646?text=${encodeURIComponent(WA_MESSAGE)}`;
@@ -61,7 +61,7 @@ const plans: Plan[] = [
     then: "9,576 at month 12. 9,576 at month 24. 9,576 at handover. Then 1,064 a month for 24 months",
     beforeHandover: "45%, then 15% at handover in June 2029",
     source:
-      "Developer sales offer dated 5 Nov 2026. I hold the document. Handover date from the developer's sales agent, 19 Oct and 5 Nov 2026",
+      "Developer sales offer dated 5 Nov 2026. I hold the document. Handover from the developer's sales agent: June 2029 (18 Oct 2026), May or June 2029 (5 Nov 2026)",
   },
   {
     name: "Wadi Zaha",
@@ -94,7 +94,8 @@ const plans: Plan[] = [
     priceNote: `${usd(81000)} · VAT not stated`,
     first30: "22,680 (28%)",
     then: "About 6,480 every 4 months, 9 times, 2027 to September 2029",
-    beforeHandover: "Most of it. Handover is mid-2029 and the last payment is September 2029",
+    beforeHandover:
+      "Most of it, if handover is mid-2029 as the sales team says. The last payment is September 2029. Check the handover date in your contract",
     source:
       "Developer price sheet, received 10 Oct 2026. I hold the document. The payment dates and the handover date are from the sales team",
   },
@@ -106,9 +107,10 @@ const plans: Plan[] = [
     priceNote: `${usd(80000)} · VAT not stated`,
     first30: "8,000 (10%)",
     then: "6,000 every 3 months, 12 times",
-    beforeHandover: "All of it within 3 years of booking",
+    beforeHandover:
+      "Not clear. All of it is due within 3 years of booking. One broker site says 85% is paid before handover",
     source:
-      "Price: developer sales team, by phone, 31 Oct 2026. No document. Plan: developer brochure as two broker sites quote it, checked 30 Nov 2026",
+      "Price: developer sales team, by phone, 31 Oct 2026. No document. Plan: developer brochure as two broker sites quote it, checked 30 Nov 2026. The amounts are my calculation from the 80,000 price",
   },
   {
     name: "The Plaza, Sustainable City Yiti",
@@ -116,10 +118,11 @@ const plans: Plan[] = [
     unit: "1-bedroom, about 78 to 80 m²",
     price: "From OMR 85,971",
     priceNote: `${usd(85971)} · before VAT`,
-    first30: "Not published",
+    first30: "Not confirmed by the developer. Broker pages show 5% to reserve and 5% a month later (about 4,299 each)",
     then: "25,791 (30%) in stages before handover. 60,180 (70%) at handover",
     beforeHandover: "30%",
-    source: "Price: April 2026 developer list on a broker site. Split: a broker site, checked 30 Nov 2026",
+    source:
+      "Price: April 2026 developer list on a broker site. Before VAT: my check against a second broker page that shows 90,269 with VAT. Split: a broker site's plan for the whole project, checked 30 Nov 2026. The amounts are my calculation",
   },
   {
     name: "Luma Residences",
@@ -128,7 +131,7 @@ const plans: Plan[] = [
     price: "OMR 115,555",
     priceNote: `${usd(115555)} · VAT not stated on the list`,
     first30: "About 17,333 (15%): 2,889 to book, 14,444 at contract within 30 days",
-    then: "About 5,778 at 6 months. About 11,555 at each of 3 construction stages. About 57,778 at handover",
+    then: "About 5,778 at 6 months. About 11,556 at each of 3 construction stages. About 57,778 at handover",
     beforeHandover: "50%",
     source: "Developer price list dated 11 Oct 2026. I hold the document",
   },
@@ -151,8 +154,8 @@ const tableNotes = [
   "Yiti. In May 2025 the developer announced plans to pay over 3 or 5 years after handover, for buyers who will live there. Ask if this covers apartments and if it is still offered.",
   "Sky Park. 6,480 every 4 months is like 1,620 a month.",
   "Solaris. 6,000 every 3 months is like 2,000 a month. The sales team told me studios and 1-bedrooms are sold out.",
-  "Luma. Amounts are rounded to the rial.",
-  "The same 1,064 appears in two rows. It is not a copy error. Both documents show it.",
+  "Luma. Amounts are rounded, so the total can differ from the price by a rial or two.",
+  "The same 1,064 appears on two cards. It is not a copy error. The Yenaier offer prints it. For Wadi Zaha it is 1.33% of 79,800, and the November proposal prints the same figure.",
 ];
 
 const questions = [
@@ -166,7 +169,7 @@ const questions = [
 const faqs = [
   {
     q: "What is the lowest down payment for off-plan property in Oman?",
-    a: "On the plans I have, you pay 10% to 30% of the price in the first 30 days. The lowest is 10%: OMR 8,000 on a 2-bedroom from OMR 80,000. A booking fee can be smaller, 2.5% on three of the plans, but a larger payment follows at contract.",
+    a: "On the plans I have, you pay 10% to 30% of the price at booking and contract. The lowest is 10%: OMR 8,000 on a 2-bedroom from OMR 80,000. A booking fee can be smaller, 2.5% on three of the plans, but a larger payment follows at contract.",
   },
   {
     q: "Is VAT added to each instalment?",
@@ -189,7 +192,7 @@ const faqs = [
 const sources: { label: string; href?: string }[] = [
   {
     label:
-      "Yenaier Residences: developer sales offer for a studio, dated 5 Nov 2026 (valid to 7 Nov 2026). Handover June 2029: the developer's sales agent, 19 Oct and 5 Nov 2026.",
+      "Yenaier Residences: developer sales offer for a studio, dated 5 Nov 2026 (valid to 7 Nov 2026). Handover: the developer's sales agent, June 2029 (18 Oct 2026), May or June 2029 (5 Nov 2026).",
   },
   {
     label:
@@ -205,7 +208,8 @@ const sources: { label: string; href?: string }[] = [
       "Solaris: developer sales team, by phone, 31 Oct 2026 (price). Plan: developer brochure as quoted on broker sites, checked 30 Nov 2026.",
   },
   {
-    label: "The Sustainable City Yiti: April 2026 developer price list on a broker site, checked 30 Nov 2026.",
+    label:
+      "The Sustainable City Yiti: April 2026 developer price list on a broker site, checked 30 Nov 2026. The 30/70 split: a broker site's comparison of published plans, updated 28 Nov 2026, checked 30 Nov 2026.",
   },
   {
     label: "The Sustainable City Yiti, plans after handover: developer press release, 21 May 2025 (Zawya)",
@@ -281,11 +285,11 @@ const OmanOffPlanPaymentPlans = () => {
           {/* Snippet box */}
           <div className="bg-card border border-gold/30 rounded-lg p-6 mb-12">
             <p className="text-foreground leading-relaxed">
-              To start an off-plan apartment in Oman you usually pay 10% to 30% of the price in the first 30 days. On
-              seven plans below that is OMR 8,000 to 27,600 (about $20,800 to $71,800). The smallest monthly
-              instalment is OMR 1,064 (about $2,800). Four plans leave half or more of the price for handover or
-              later. On three, the whole price is due within about three years of booking. Each figure has its source
-              and date.
+              On the plans below you pay 10% to 30% of the price at booking and contract. On six of them that is OMR
+              8,000 to about 24,000 (about $20,800 to $62,300). One project is almost finished and asks for 40% within
+              weeks. The smallest monthly instalment is OMR 1,064 (about $2,800). Four plans leave half or more of the
+              price for handover or later. On four, the whole price is due within about three years of booking. Each
+              figure has its source and date.
             </p>
           </div>
 
@@ -312,7 +316,7 @@ const OmanOffPlanPaymentPlans = () => {
                     </div>
                   </div>
                   <dl className="grid gap-x-6 gap-y-3 md:grid-cols-[11rem_1fr] border-t border-border pt-4">
-                    <dt className="text-sm font-medium text-gold">First 30 days (OMR)</dt>
+                    <dt className="text-sm font-medium text-gold">To start: booking and contract (OMR)</dt>
                     <dd className="text-foreground leading-relaxed tabular-nums">{p.first30}</dd>
                     <dt className="text-sm font-medium text-gold">Then (OMR)</dt>
                     <dd className="text-muted-foreground leading-relaxed tabular-nums">{p.then}</dd>
@@ -343,7 +347,7 @@ const OmanOffPlanPaymentPlans = () => {
           <div className="mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">What $50,000 and $100,000 start</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Buyers write to me with a budget. Here is what two budgets do on the cheapest plan above.
+              Buyers write to me with a budget. Here is what three budgets do on the cheapest plan above.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               <strong>$50,000 is about OMR 19,225.</strong> It does not buy any unit on this page. It starts one. On
@@ -441,8 +445,9 @@ const OmanOffPlanPaymentPlans = () => {
           <div className="mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Can a bank pay the instalments?</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              These plans are paid to the developer, not to a bank. One developer said why it offers them: in May
-              2025 the Yiti developer said buyers in Oman can find it hard to get a mortgage from local banks.
+              These plans are paid to the developer, not to a bank. One developer said why it offers payment after
+              handover: in May 2025 the Yiti developer said residents of Oman may find it hard to get a mortgage from
+              local banks.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               A bank will usually finance a unit with no title deed only if the developer has an agreement with that
@@ -470,7 +475,8 @@ const OmanOffPlanPaymentPlans = () => {
               </a>
               : Vistal (Al Mouj), The Great Escape 2 and Marriott Residences (AIDA), Riviera Residences (Hawana
               Salalah) and Azha (Sultan Haitham City). Olive Farms (Jebel Sifah) has the same brochure plan as
-              Solaris, but I do not have a current price. I will add each one when I have the developer's plan.
+              Solaris. The developer page showed a 1-bedroom farmhouse from 75,000 on 8 Nov 2026. I have not
+              confirmed the plan for it. I will add each one when I have the developer's plan.
             </p>
           </div>
 
