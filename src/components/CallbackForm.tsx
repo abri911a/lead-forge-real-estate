@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { trackSiteEvent } from "@/lib/adsTracking";
 
-// "No WhatsApp? Leave your number": a second way to reach Waleed, under the WhatsApp button.
+// "Prefer a call? Leave your number": a second way to reach Waleed, under the WhatsApp button.
 // Three fields go to a GoHighLevel inbound webhook; the workflow there creates the contact and adds the tag "site-form".
 // A form lead is counted only after the person replies to Waleed, and it is reported apart from WhatsApp leads.
 // Empty endpoint = the form is not shown at all.
@@ -107,7 +107,7 @@ const CallbackForm = () => {
         }}
         className="min-h-11 text-left text-base text-foreground underline underline-offset-4 decoration-whatsapp hover:text-whatsapp focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp rounded"
       >
-        No WhatsApp? Leave your number
+        Prefer a call? Leave your number
       </button>
       {open && (
         <form id={id} onSubmit={submit} noValidate className="mt-3 grid gap-4 max-w-md">
