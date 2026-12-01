@@ -339,6 +339,7 @@ const OmanOffPlanPaymentPlans = () => {
           </div>
 
           <WhatsAppOfferBox
+            showCallbackForm
             heading="Which plan fits you?"
             body="Tell me what you can pay now and what you can pay each month. I will tell you which plan fits."
             message={WA_MESSAGE}
