@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { trackSiteEvent } from "@/lib/adsTracking";
 
 // "Prefer a call? Leave your number": a second way to reach Waleed, under the WhatsApp button.
@@ -37,7 +37,10 @@ const field =
 type Status = "idle" | "sending" | "sent" | "failed";
 
 const CallbackForm = () => {
-  const id = useId();
+  // Plain ids on purpose. React's generated ids look like ":r0:" and a script that looks a field up by id
+  // without escaping the colons (a tag, a recorder, a browser add-on) throws an error when the form appears.
+  // Only one of these forms is on a page, so fixed ids are safe.
+  const id = "callback-form";
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [code, setCode] = useState<string>("+968");
