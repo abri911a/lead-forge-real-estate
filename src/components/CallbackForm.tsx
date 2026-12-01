@@ -63,7 +63,6 @@ const CallbackForm = () => {
     e.preventDefault();
     const phone = fullPhone();
     const length = phone.replace(/\D/g, "").length;
-    if (name.trim().length < 2) return setError("Please write your name.");
     if (length < 8 || length > 15) {
       return setError(code ? "Please check the phone number." : "Please write the full number with the country code, like +20 100 123 4567.");
     }
@@ -73,7 +72,9 @@ const CallbackForm = () => {
     // Bots fill every field, people never see this one. Show success and send nothing.
     if (trap.current?.value) return setStatus("sent");
     const { traffic, source } = trackSiteEvent("callback_form_submit");
-    const data = { name: name.trim(), phone, budget, page: window.location.pathname, traffic, source, form: "site-form" };
+    // The name is optional: a visitor who will not give one can still leave a number.
+    // GoHighLevel gets a stand-in name so the contact is still created.
+    const data = { name: name.trim() || "Website visitor", phone, budget, page: window.location.pathname, traffic, source, form: "site-form" };
     try {
       // GoHighLevel reads JSON only. If the browser may read the reply, "sent" means GoHighLevel accepted it.
       const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
@@ -93,7 +94,7 @@ const CallbackForm = () => {
   if (status === "sent") {
     return (
       <p role="status" className="mt-4 text-foreground leading-relaxed">
-        Got it, {name.trim()}. I will call or message you on {fullPhone()}.
+        Got it{name.trim() ? ", " + name.trim() : ""}. I will call or message you on {fullPhone()}.
       </p>
     );
   }
@@ -116,7 +117,7 @@ const CallbackForm = () => {
         <form id={id} onSubmit={submit} noValidate className="mt-3 grid gap-4 max-w-md">
           <div>
             <label htmlFor={id + "-name"} className="block text-sm font-medium text-foreground mb-1">
-              Your name
+              Your name (optional)
             </label>
             <input id={id + "-name"} className={field} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); setError(""); }} />
           </div>
