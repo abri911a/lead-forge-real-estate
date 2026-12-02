@@ -73,8 +73,9 @@ const CallbackForm = () => {
     if (trap.current?.value) return setStatus("sent");
     const { traffic, source } = trackSiteEvent("callback_form_submit");
     // The name is optional: a visitor who will not give one can still leave a number.
-    // GoHighLevel gets a stand-in name so the contact is still created.
-    const data = { name: name.trim() || "Website visitor", phone, budget, page: window.location.pathname, traffic, source, form: "site-form" };
+    // An empty name is sent as empty. GoHighLevel still creates the contact (it shows the phone as the name),
+    // and it keeps the real name of a contact it already has. A stand-in name would overwrite that name.
+    const data = { name: name.trim(), phone, budget, page: window.location.pathname, traffic, source, form: "site-form" };
     try {
       // GoHighLevel reads JSON only. If the browser may read the reply, "sent" means GoHighLevel accepted it.
       const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
