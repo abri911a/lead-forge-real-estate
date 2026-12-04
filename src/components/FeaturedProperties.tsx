@@ -4,15 +4,19 @@ import { useProperties } from "@/hooks/useProperties";
 import { Button } from "./ui/button";
 import { MapPin, Search } from "lucide-react";
 import { Skeleton } from "./ui/skeleton";
+import { count, quickDates, quickRows, slugOf } from "@/data/foreignerProjects";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 const FeaturedProperties = () => {
   const [selectedLocation, setSelectedLocation] = useState<string>("all");
   // 8 Nov 2026: 9 cards were ~5,300 px on a phone (about 6 screens). Show 3, the rest on tap.
   const [showAll, setShowAll] = useState(false);
+  // 4 Dec 2026: the listing cards carry Nov-2025 prices, and an AI answer told a buyer "they may be a year old".
+  // The section now opens with the dated project prices; the older cards open on tap or from the hero search.
+  const [showListings, setShowListings] = useState(false);
   const [selectedPropertyType, setSelectedPropertyType] = useState<string>("all");
   const [tempLocation, setTempLocation] = useState<string>("all");
-  const sectionRef = useRef<HTMLElement>(null);
+  const listingsRef = useRef<HTMLDivElement>(null);
   
   const { data, isLoading, error } = useProperties({
     page: 1,
@@ -25,6 +29,12 @@ const FeaturedProperties = () => {
   useEffect(() => {
     const handleHeroFilter = (event: CustomEvent) => {
       const { location, propertyType } = event.detail;
+      setShowListings(true);
+      // The results sit under the project prices, so go to them, not to the section top.
+      setTimeout(() => listingsRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      }), 50);
       if (location) {
         setSelectedLocation(location);
         setTempLocation(location);
@@ -51,8 +61,8 @@ const FeaturedProperties = () => {
 
   const handleSearch = () => {
     setSelectedLocation(tempLocation);
-    if (sectionRef.current) {
-      sectionRef.current.scrollIntoView({
+    if (listingsRef.current) {
+      listingsRef.current.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start",
       });
@@ -60,16 +70,65 @@ const FeaturedProperties = () => {
   };
 
   return (
-    <section ref={sectionRef} id="properties" className="py-20 bg-luxury-dark">
+    <section id="properties" className="py-20 bg-luxury-dark">
       <div className="container mx-auto px-4">
         <div className="mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Featured Properties
+            Projects you can buy, with prices
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mb-6">
-            Some of the properties I can help you buy. Ask me for the current price before you decide.
+            You pay me nothing. The developer pays my commission. Ask me for today's price before you decide.
           </p>
-          
+
+          {quickRows.length > 0 && (
+            <div className="max-w-2xl">
+              <ul className="border-t border-gold/30">
+                {quickRows.map((r) => (
+                  <li key={r.name} className="border-b border-gold/30">
+                    <a
+                      href={`/property-for-sale-in-oman-for-foreigners#${slugOf(r.name)}`}
+                      className="flex items-center justify-between gap-3 min-h-[60px] py-2 hover:text-gold transition-colors"
+                    >
+                      <span className="min-w-0">
+                        <span className="block font-semibold text-foreground leading-snug">{r.unit}, {r.areaName}</span>
+                        <span className="block truncate text-sm text-muted-foreground leading-snug">{r.name}</span>
+                      </span>
+                      <span className="shrink-0 text-right whitespace-nowrap">
+                        <span className="block font-bold text-gold leading-snug tabular-nums">
+                          From OMR {r.amount}
+                          {r.vat && <span className="text-sm font-normal text-muted-foreground"> {r.vat}</span>}
+                        </span>
+                        <span className="block text-sm text-muted-foreground leading-snug tabular-nums">{r.dollars}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-muted-foreground mt-3">Prices checked {quickDates}.</p>
+              <p className="mt-4 flex flex-col items-start sm:flex-row sm:gap-8">
+                <a href="/property-for-sale-in-oman-for-foreigners" className="inline-flex min-h-11 items-center text-gold underline underline-offset-2 hover:text-gold-light font-medium">
+                  See all {count} projects foreigners can buy
+                </a>
+                <a href="/oman-off-plan-payment-plans" className="inline-flex min-h-11 items-center text-gold underline underline-offset-2 hover:text-gold-light font-medium">
+                  Off-plan payment plans in rials
+                </a>
+              </p>
+            </div>
+          )}
+
+          {!showListings && (
+            <Button
+              variant="outline"
+              onClick={() => setShowListings(true)}
+              className="mt-6 h-11 border-border bg-transparent text-foreground hover:bg-foreground/10 hover:text-foreground"
+            >
+              Show older listings
+            </Button>
+          )}
+
+          {showListings && (
+          <div ref={listingsRef} className="mt-12 scroll-mt-24">
+          <h3 className="text-2xl font-bold text-foreground mb-4">Older listings</h3>
           {/* Location Filter */}
           <div className="flex items-center gap-3 mb-4">
             <MapPin className="h-5 w-5 text-gold flex-shrink-0" />
@@ -102,8 +161,12 @@ const FeaturedProperties = () => {
               {selectedLocation !== "all" && ` in ${selectedLocation}`}
             </p>
           )}
+          </div>
+          )}
         </div>
 
+        {showListings && (
+        <>
         {isLoading && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[...Array(9)].map((_, index) => (
@@ -163,6 +226,8 @@ const FeaturedProperties = () => {
           <div className="text-center text-muted-foreground">
             <p>No properties found.</p>
           </div>
+        )}
+        </>
         )}
       </div>
     </section>

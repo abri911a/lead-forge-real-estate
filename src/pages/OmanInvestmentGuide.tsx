@@ -95,7 +95,7 @@ const OmanInvestmentGuide = () => (
 
         <WhatsAppOfferBox
           heading="Want to check a project?"
-          body="Send me the project name and your budget on WhatsApp. I will tell you if you can buy there, the real total cost, and whether it gives residency."
+          body="Send me the project name and your budget on WhatsApp. I will tell you if you can buy there, the real total cost, and whether it gives residency. You pay me nothing. The developer pays my commission."
           message="Hi Waleed, I want to check a project: ... My budget is: ..."
         />
 
