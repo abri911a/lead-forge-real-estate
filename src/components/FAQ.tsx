@@ -28,7 +28,7 @@ const FAQ = () => {
     },
     {
       question: "What residency options come with buying property in Oman?",
-      answer: "A qualifying property purchase opens the sponsor-free Owner Residency (ROP Decision 87/2026), which lasts while you own the unit. From OMR 200,000 of qualifying investment in a finished unit with a title deed, you can apply for the 10-year renewable Golden Residency, which can cover your family. Sultan Haitham City has its own rule: residency after 30% of the price is paid, before handover."
+      answer: "A qualifying property purchase opens the sponsor-free Owner Residency (ROP Decision 87/2026), which ends if you sell the unit. From OMR 200,000 of qualifying investment in a finished unit with a title deed, you can apply for the 10-year renewable Golden Residency, which can cover your family. Sultan Haitham City has its own rule: residency after 30% of the price is paid, before handover."
     },
     {
       question: "Which areas in Oman are worth looking at?",

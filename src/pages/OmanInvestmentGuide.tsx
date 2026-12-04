@@ -202,7 +202,7 @@ const OmanInvestmentGuide = () => (
           <ul className="text-muted-foreground space-y-3 leading-relaxed [&>li]:pl-[0.56em] [&>li]:-indent-[0.56em]">
             <li>
               • <strong className="text-foreground">Owner Residency</strong> (ROP Decision 87/2026):
-              sponsor-free residency for the owner of a qualifying unit. It lasts while you own it.
+              sponsor-free residency for the owner of a qualifying unit. It ends if you sell.
             </li>
             <li>
               • <strong className="text-foreground">Golden Residency:</strong> from OMR 200,000 of

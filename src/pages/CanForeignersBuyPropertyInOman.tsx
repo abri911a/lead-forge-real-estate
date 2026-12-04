@@ -6,6 +6,7 @@ import NextGuide from "@/components/NextGuide";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AuthorProfile from "@/components/AuthorProfile";
 import SeoHead from "@/components/SeoHead";
+import { count, guidePriceRows, slugOf } from "@/data/foreignerProjects";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -34,7 +35,7 @@ const articleJsonLd = {
     jobTitle: "Real Estate Advisor",
   },
   datePublished: "2026-06-23",
-  dateModified: "2026-11-08",
+  dateModified: "2026-12-04",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
   about: "Foreign property ownership and residency rules in Oman in 2026",
@@ -117,7 +118,7 @@ const CanForeignersBuyPropertyInOman = () => {
               Can Foreigners Buy Property in Oman? A 2026 Guide
             </h1>
             <p className="text-sm text-muted-foreground mb-4">
-              Updated 8 November 2026 · By Waleed Al Abri, real estate advisor
+              Updated 4 December 2026 · By Waleed Al Abri, real estate advisor
             </p>
           </div>
 
@@ -142,6 +143,72 @@ const CanForeignersBuyPropertyInOman = () => {
             message="Hi Waleed, what property can I buy in Oman?"
           />
 
+          {/* Prices and residency amounts as text (4 Dec 2026): AI answers use this page most, and it had no project prices. */}
+          <div className="mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+              What it costs, and which residency you can get
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              These are asking prices in projects sold to foreign buyers, one
+              project per area. Prices change as units sell.
+            </p>
+            <table className="w-full text-left border-t border-gold/30 mb-4">
+              <thead className="text-sm text-muted-foreground">
+                <tr className="border-b border-gold/30">
+                  <th scope="col" className="py-2 pr-3 font-normal">Project</th>
+                  <th scope="col" className="py-2 text-right font-normal">Price and date checked</th>
+                </tr>
+              </thead>
+              <tbody>
+                {guidePriceRows.map((r) => (
+                  <tr key={r.name} className="border-b border-gold/30 align-top">
+                    <th scope="row" className="py-3 pr-3 font-normal">
+                      <a href={`/property-for-sale-in-oman-for-foreigners#${slugOf(r.name)}`} className="text-gold underline underline-offset-2 hover:text-gold-light">{r.name}</a>
+                      <span className="block text-sm text-muted-foreground">{r.unit}, {r.areaName}</span>
+                    </th>
+                    <td className="py-3 text-right tabular-nums">
+                      <span className="block font-bold text-foreground whitespace-nowrap">{r.figure}</span>
+                      <span className="block text-sm text-muted-foreground">{[r.dollars, r.vat].filter(Boolean).join(", ")}</span>
+                      <span className="block text-sm text-muted-foreground">{r.checked}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              In Sultan Haitham City, get the title type in writing before you
+              pay. See{" "}
+              <a href="/property-for-sale-in-oman-for-foreigners" className="text-gold underline underline-offset-2 hover:text-gold-light">all {count} projects with prices</a>{" "}
+              and the{" "}
+              <a href="/oman-off-plan-payment-plans" className="text-gold underline underline-offset-2 hover:text-gold-light">payment plans in rials</a>.
+            </p>
+            <table className="w-full text-left border-t border-gold/30 mb-4">
+              <thead className="text-sm text-muted-foreground">
+                <tr className="border-b border-gold/30">
+                  <th scope="col" className="py-2 pr-3 font-normal">Residency</th>
+                  <th scope="col" className="py-2 font-normal">What you need to buy</th>
+                </tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                <tr className="border-b border-gold/30 align-top">
+                  <th scope="row" className="py-3 pr-3 font-semibold text-foreground">Owner Residency</th>
+                  <td className="py-3">A qualifying unit. No minimum value is stated. It ends if you sell.</td>
+                </tr>
+                <tr className="border-b border-gold/30 align-top">
+                  <th scope="row" className="py-3 pr-3 font-semibold text-foreground">Golden Residency, 10 years</th>
+                  <td className="py-3">OMR 200,000 or more (about $520,200), in a finished unit with a title deed.</td>
+                </tr>
+                <tr className="border-b border-gold/30 align-top">
+                  <th scope="row" className="py-3 pr-3 font-semibold text-foreground">Sultan Haitham City, 2 years, renewable</th>
+                  <td className="py-3">An off-plan unit with 30% of the price paid. Family is included only above OMR 50,000.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="text-muted-foreground leading-relaxed">
+              Details and sources:{" "}
+              <a href="/oman-residency-by-property" className="text-gold underline underline-offset-2 hover:text-gold-light">Oman residency by property</a>.
+            </p>
+          </div>
 
           {/* Three meanings */}
           <div className="mb-12">

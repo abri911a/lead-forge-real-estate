@@ -86,7 +86,7 @@ export const areas: Area[] = [
         price: "78,555",
         date: "14 Mar 2026 (broker)",
         older: true,
-        priceSource: { label: "VP Realty", href: "https://thevprealty.com/property/luma-residences-muscat-bay/" },
+        priceSource: { label: "VP Realty" },
         whoCanBuy: "Freehold units, finance offered to all nationalities",
         whoSource: { label: "Muscat Daily", href: "https://www.muscatdaily.com/2026/01/13/muscat-bay-launches-luma-residences-with-r020mn-investment/" },
         handover: "about 2029",
@@ -172,13 +172,13 @@ export const areas: Area[] = [
     projects: [
       {
         // 31 Oct 2026: Muriya sales manager (phone, via Waleed): studios + 1-bedrooms sold out, 2-bedrooms from 80,000.
-        // The developer page still shows "from 50,000"; the label says so, so a reader is not misled by the link.
+        // 4 Dec 2026: the old developer-page price was removed from the label. ChatGPT offered a buyer a Solaris studio at that price.
         name: "Solaris",
         by: "Muriya",
         unit: "2-bedroom (studios and 1-bedrooms sold out)",
         price: "from 80,000",
         date: "31 Oct 2026 (developer sales, by phone)",
-        priceSource: { label: "Muriya sales team, by phone (the developer page still shows from 50,000)" },
+        priceSource: { label: "Muriya sales team, by phone" },
         whoCanBuy: "Freehold and residency for all nationalities",
         whoSource: { label: "developer" },
       },
@@ -287,3 +287,26 @@ export const quickRows = [
 const quickDateList = [...new Set(quickRows.map((r) => r.checked).filter(Boolean))];
 export const quickDates =
   quickDateList.length > 1 ? `${quickDateList.slice(0, -1).join(", ")} and ${quickDateList[quickDateList.length - 1]}` : quickDateList[0] ?? "";
+
+// Price table on the "Can foreigners buy" page (4 Dec 2026): the page AI answers quote most. One project per area, only prices
+// checked in the last 3 months. Read from the list, so it can never differ from the card. A project marked sold out or older drops out.
+export const guidePriceRows = [
+  { name: "Opal Residence", unit: "Studio" },
+  { name: "Yenaier Residences", unit: "Studio, 64 m²" },
+  { name: "Solaris", unit: "2-bedroom" },
+  { name: "Sky Park (Tathmeer Parks)", unit: "1-bedroom" },
+  { name: "Zen Residences", unit: "2-bedroom, 133 m²" },
+].flatMap((q) => {
+  const area = areas.find((a) => a.projects.some((p) => p.name === q.name));
+  const p = area?.projects.find((x) => x.name === q.name);
+  const amount = p?.price.match(/[\d,]+/)?.[0];
+  if (!area || !p || !amount || p.soldOut || p.older) return [];
+  return [{
+    ...q,
+    areaName: area.name,
+    figure: `${p.price.startsWith("from ") ? "From " : ""}OMR ${amount}`,
+    vat: q.name === "Opal Residence" ? "plus VAT" : p.price.replace(/^from /, "").replace(amount, "").replace(/[()]/g, "").trim(),
+    dollars: usd(p.price),
+    checked: p.date.match(/\d{1,2} \w{3} \d{4}/)?.[0] ?? "",
+  }];
+});

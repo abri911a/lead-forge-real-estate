@@ -44,7 +44,7 @@ const articleJsonLd = {
     jobTitle: "Real Estate Advisor",
   },
   datePublished: "2026-07-16",
-  dateModified: "2026-11-08",
+  dateModified: "2026-12-04",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
   about:
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: "Should I go for Owner Residency or Golden Residency in Oman?",
-    a: "Owner Residency works at any stated value and lasts while you own the property. Golden Residency needs OMR 200,000 and runs 10 years, renewable. Under OMR 200,000, the owner route is the practical answer.",
+    a: "Owner Residency has no stated minimum value and ends if you sell. Golden Residency needs OMR 200,000 and runs 10 years, renewable. Under OMR 200,000, the owner route is the practical answer.",
   },
 ];
 
@@ -128,7 +128,7 @@ const OmanResidencyByProperty = () => {
               Does Buying Property in Oman Give You Residency? The 2026 Rules
             </h1>
             <p className="text-sm text-muted-foreground mb-4">
-              Updated 8 November 2026 · By Waleed Al Abri, real estate advisor
+              Updated 4 December 2026 · By Waleed Al Abri, real estate advisor
             </p>
           </div>
 
@@ -168,8 +168,7 @@ const OmanResidencyByProperty = () => {
               <li>
                 • <strong>Property Owner Residency:</strong> comes with a
                 qualifying property purchase. No minimum value is stated in
-                the rules. It is valid as long as you own the property and
-                ends when you sell. Your spouse and first-degree relatives are
+                the rules. It ends when you sell. Your spouse and first-degree relatives are
                 included.
               </li>
               <li>
@@ -335,9 +334,19 @@ const OmanResidencyByProperty = () => {
               What is still unclear
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              These rules are new. Four points are not settled yet:
+              These rules are new. Five points are not settled yet:
             </p>
             <ul className="space-y-3 text-muted-foreground leading-relaxed mb-4 [&>li]:pl-[0.56em] [&>li]:-indent-[0.56em]">
+              <li>
+                • <strong>How long each owner permit runs.</strong> The{" "}
+                <a href="https://gov.om/en/w/get-residence-visa-for-property-owner" target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-2 hover:text-gold-light">
+                  government service page
+                </a>{" "}
+                says two years. It was last updated in August 2025, before the
+                June 2026 rules, and I have not found a newer official figure.
+                Ask the Royal Oman Police for the current length and how to
+                renew.
+              </li>
               <li>
                 • <strong>Usufruct holders.</strong> The rules talk about
                 owning a real estate unit. Whether a 50 to 99 year usufruct
