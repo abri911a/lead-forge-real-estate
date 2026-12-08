@@ -26,6 +26,7 @@ export const IsOffPlanPropertySafeInOman = page(() => import("./pages/IsOffPlanP
 export const CanGccCitizensBuyPropertyInOman = page(() => import("./pages/CanGccCitizensBuyPropertyInOman"));
 export const OmanOffPlanPaymentPlans = page(() => import("./pages/OmanOffPlanPaymentPlans"));
 export const MuscatSupplyDemand2026 = page(() => import("./pages/MuscatSupplyDemand2026"));
+export const Privacy = page(() => import("./pages/Privacy"));
 export const PropertyDetail = page(() => import("./pages/PropertyDetail"));
 export const Login = page(() => import("./authPages").then((m) => ({ default: m.Login })));
 export const Signup = page(() => import("./authPages").then((m) => ({ default: m.Signup })));
@@ -48,6 +49,7 @@ const byPath: Record<string, Page> = {
   "/can-gcc-citizens-buy-property-in-oman": CanGccCitizensBuyPropertyInOman,
   "/oman-off-plan-payment-plans": OmanOffPlanPaymentPlans,
   "/muscat-property-supply-and-demand-2026": MuscatSupplyDemand2026,
+  "/privacy": Privacy,
   "/login": Login,
   "/signup": Signup,
   "/admin": Admin,

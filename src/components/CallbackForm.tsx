@@ -185,7 +185,12 @@ const CallbackForm = () => {
             >
               {status === "sending" ? "Sending" : "Send my number"}
             </button>
-            <p className="mt-3 text-sm text-muted-foreground">I call or message you on this number. I use it for nothing else.</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              I call or message you on this number. I use it for nothing else.{" "}
+              <a href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+                Privacy
+              </a>
+            </p>
           </div>
         </form>
       )}

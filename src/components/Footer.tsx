@@ -47,7 +47,12 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-warmGray mt-10 pt-6 text-sm text-muted-foreground">
-          <p>&copy; 2026 Waleed Property. All rights reserved.</p>
+          <p>
+            &copy; 2026 Waleed Property. All rights reserved. ·{" "}
+            <a href="/privacy" className="inline-block py-2 underline underline-offset-2 hover:text-gold transition-colors">
+              Privacy
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -8,6 +8,7 @@ import AuthorProfile from "@/components/AuthorProfile";
 import PublishedInStrip from "@/components/PublishedInStrip";
 import SeoHead from "@/components/SeoHead";
 import { areas, count, quickDates, quickRows, slugOf, usd } from "@/data/foreignerProjects";
+import { cardPlan, plans } from "@/data/paymentPlans";
 
 // Landing page for AG2 (listing-intent searches: "property for sale in oman for expats", "villa for sale oman").
 // Built 17 Oct 2026 from a project-by-project check (waleedproperty_seo/price_tracker_inventory_2026-10-08/projects_verified_2026-10-17.md).
@@ -46,7 +47,7 @@ const articleJsonLd = {
   headline: "Property for Sale in Oman for Foreigners: Projects You Can Buy, With Prices",
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-10-17",
-  dateModified: "2026-11-22",
+  dateModified: "2026-12-08",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
 };
@@ -64,6 +65,15 @@ const priceNote = (price: string, vat?: string) => [usd(price), vat].filter(Bool
 
 const askLink = (project: string, ask?: string) =>
   WA + encodeURIComponent(ask ?? `Hi Waleed, what is today's price for ${project}?`);
+
+// "To start" line on a card (8 Dec 2026). The figure and its wording come from the payment plans list, so the card
+// and the plans page cannot differ. The plan is often for a different unit from the card's cheapest one, so the
+// line always names the unit and price the plan is for.
+const cardNames = new Set(areas.flatMap((a) => a.projects.map((p) => p.name)));
+const strayPlan = plans.find((p) => !cardNames.has(p.project));
+if (strayPlan) throw new Error(`Payment plan "${strayPlan.name}" points at a project that is not on the projects page`);
+const toStart = (first30: string) => (first30.startsWith("About ") ? `About OMR ${first30.slice(6)}` : `OMR ${first30}`);
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 // Lowest-price entry, shown right under the short answer (Waleed, 31 Oct 2026). Read from the list itself,
 // so the box can never show a different price from the card. If Opal sells out or is removed, the box disappears.
@@ -103,7 +113,7 @@ const PropertyForForeigners = () => (
             Property in Oman You Can Buy as a Foreigner: Projects and Prices
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            Updated November 22, 2026 · By Waleed Al Abri, Real Estate Advisor
+            Updated December 8, 2026 · By Waleed Al Abri, Real Estate Advisor
           </p>
           {quickRows.length > 0 && (
             <div className="mb-6">
@@ -316,6 +326,23 @@ const PropertyForForeigners = () => (
                         <dd className="inline text-foreground">{p.handover}</dd>
                       </div>
                     )}
+                    {!p.soldOut &&
+                      [cardPlan(p.name)].map(
+                        (plan) =>
+                          plan && (
+                            <div key={plan.name}>
+                              <dt className="inline text-muted-foreground">To start: </dt>
+                              <dd className="inline text-foreground tabular-nums">{toStart(plan.first30)}</dd>
+                              <dd className="text-muted-foreground">
+                                Plan for: {lowerFirst(plan.unit)}, {plan.price.replace(/^From /, "from ")}.{" "}
+                                {plan.cardNote && <>{plan.cardNote} </>}
+                                <a href={`/oman-off-plan-payment-plans#${slugOf(plan.project)}`} className={linkClass}>
+                                  Full plan and source
+                                </a>
+                              </dd>
+                            </div>
+                          ),
+                      )}
                   </dl>
                   <a
                     href={askLink(p.name, p.ask)}
