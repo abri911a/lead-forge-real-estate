@@ -21,7 +21,7 @@ import {
 // no photos until Waleed picks them, no call-back form, and the two projects that are not for foreign buyers
 // or sell shops stay unnamed. Refresh with the monthly price job.
 
-const title = "Muscat Hills Apartments for Foreign Buyers: Ready and Off-Plan";
+const title = "Muscat Hills Apartments for Foreign Buyers: Ready and Off-Plan | Waleed Property";
 const description =
   "Three projects in Muscat Hills where a foreigner can buy an apartment in December 2026. One is built. Prices in rials with a date, first payment, and rent.";
 const canonical = "https://waleedproperty.com/muscat-hills-apartments-for-foreigners";
