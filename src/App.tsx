@@ -16,6 +16,7 @@ import {
   IsOffPlanPropertySafeInOman,
   CanGccCitizensBuyPropertyInOman,
   OmanOffPlanPaymentPlans,
+  MuscatHillsApartmentsForForeigners,
   MuscatSupplyDemand2026,
   Privacy,
   PropertyDetail,
@@ -50,6 +51,7 @@ const App = () => (
             <Route path="/is-off-plan-property-safe-in-oman" element={<IsOffPlanPropertySafeInOman />} />
             <Route path="/can-gcc-citizens-buy-property-in-oman" element={<CanGccCitizensBuyPropertyInOman />} />
             <Route path="/oman-off-plan-payment-plans" element={<OmanOffPlanPaymentPlans />} />
+            <Route path="/muscat-hills-apartments-for-foreigners" element={<MuscatHillsApartmentsForForeigners />} />
             <Route path="/muscat-property-supply-and-demand-2026" element={<MuscatSupplyDemand2026 />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/property/:id" element={<PropertyDetail />} />

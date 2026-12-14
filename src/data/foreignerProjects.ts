@@ -151,6 +151,7 @@ export const areas: Area[] = [
     id: "muscat-hills",
     name: "Muscat Hills",
     note: "ITC near the airport, around a golf course.",
+    guide: { label: "Muscat Hills guide: ready and off-plan", href: "/muscat-hills-apartments-for-foreigners" },
     projects: [
       {
         name: "Opal Residence",

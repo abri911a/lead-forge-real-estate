@@ -12,6 +12,7 @@ const GUIDES = [
   { path: "/is-off-plan-property-safe-in-oman", title: "Is off-plan property safe in Oman?" },
   { path: "/sultan-haitham-city-guide", title: "Sultan Haitham City: a buyer's guide" },
   { path: "/al-mouj-guide", title: "Al Mouj Muscat: a buyer's guide" },
+  { path: "/muscat-hills-apartments-for-foreigners", title: "Muscat Hills apartments a foreigner can buy" },
   { path: "/oman-investment-guide", title: "Oman property investment guide" },
   { path: "/can-gcc-citizens-buy-property-in-oman", title: "Can GCC citizens buy property in Oman?" },
   { path: "/muscat-property-supply-and-demand-2026", title: "Muscat property supply and demand 2026" },
