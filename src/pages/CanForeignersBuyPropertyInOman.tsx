@@ -162,14 +162,20 @@ const CanForeignersBuyPropertyInOman = () => {
               <tbody>
                 {guidePriceRows.map((r) => (
                   <tr key={r.name} className="border-b border-gold/30 align-top">
-                    <th scope="row" className="py-3 pr-3 font-normal">
-                      <a href={`/property-for-sale-in-oman-for-foreigners#${slugOf(r.name)}`} className="text-gold underline underline-offset-2 hover:text-gold-light">{r.name}</a>
-                      <span className="block text-sm text-muted-foreground">{r.unit}, {r.areaName}</span>
+                    {/* The whole row opens the project. Visitors tapped the price and the grey lines, which did nothing (Clarity dead taps, Dec 2026). */}
+                    <th scope="row" className="p-0 font-normal">
+                      <a href={`/property-for-sale-in-oman-for-foreigners#${slugOf(r.name)}`} className="group block py-3 pr-3">
+                        <span className="text-gold underline underline-offset-2 group-hover:text-gold-light">{r.name}</span>
+                        <span className="block text-sm text-muted-foreground">{r.unit}, {r.areaName}</span>
+                      </a>
                     </th>
-                    <td className="py-3 text-right tabular-nums">
-                      <span className="block font-bold text-foreground whitespace-nowrap">{r.figure}</span>
-                      <span className="block text-sm text-muted-foreground">{[r.dollars, r.vat].filter(Boolean).join(", ")}</span>
-                      <span className="block text-sm text-muted-foreground">{r.checked}</span>
+                    <td className="p-0 text-right tabular-nums">
+                      {/* Same link again for taps on the price. Hidden from screen readers and the Tab key, so the project is announced once. */}
+                      <a href={`/property-for-sale-in-oman-for-foreigners#${slugOf(r.name)}`} tabIndex={-1} aria-hidden="true" className="block py-3">
+                        <span className="block font-bold text-foreground whitespace-nowrap">{r.figure}</span>
+                        <span className="block text-sm text-muted-foreground">{[r.dollars, r.vat].filter(Boolean).join(", ")}</span>
+                        <span className="block text-sm text-muted-foreground">{r.checked}</span>
+                      </a>
                     </td>
                   </tr>
                 ))}
