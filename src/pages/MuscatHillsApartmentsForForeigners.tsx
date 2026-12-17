@@ -49,8 +49,9 @@ const projects = [
     lines: [
       "Developer: Al Osool.",
       "Built. People live there now.",
-      "1-bedroom, 75 m², pool view: OMR 68,000 asking (about $176,900). Sales rep, 23 Nov 2026. Still for sale on 14 Dec 2026. On 23 Nov it was rented, and the lease was ending in December.",
+      "1-bedroom: none for sale on 16 Dec 2026. The one I listed here at OMR 68,000 was withdrawn by its owner, the sales rep told me that day.",
       "2-bedroom, 113.7 m², 6th floor, pool view: OMR 100,000 asking (about $260,100). Sales rep, 23 Nov 2026. Still for sale on 14 Dec 2026. On 23 Nov it had a tenant.",
+      "On 14 Dec 2026 the sales rep said she had 2 and 3-bedroom apartments there. Ask me which.",
       "How you pay: all of it on the day the apartment is put in your name, with your own money, or a bank loan if a bank approves you. At The Pearl there are no developer instalments.",
       "Ask when the lease ends, and what rent the tenant pays.",
     ],
@@ -93,11 +94,11 @@ const faqs = [
   },
   {
     q: "What is the cheapest apartment in Muscat Hills for a foreigner?",
-    a: "From what I hold in December 2026: a 1-bedroom of about 60 m² at Golf Hills, OMR 59,900 before VAT (developer offer of 7 Oct 2026). It is off-plan. The cheapest built one I know is a 1-bedroom at The Pearl, offered at OMR 68,000 on 23 Nov 2026.",
+    a: "From what I hold in December 2026: a 1-bedroom of about 60 m² at Golf Hills, OMR 59,900 before VAT (developer offer of 7 Oct 2026). It is off-plan. The cheapest built one I know is a 2-bedroom at The Pearl, offered at OMR 100,000 on 23 Nov 2026. A 1-bedroom there at OMR 68,000 was withdrawn by its owner on 16 Dec 2026.",
   },
   {
     q: "Is there a ready apartment I can move into now?",
-    a: "The Pearl is built and people live there. The two apartments I know there had tenants on 23 Nov, so ask when each lease ends.",
+    a: "The Pearl is built and people live there. On 16 Dec 2026 no 1-bedroom was for sale. The 2-bedroom I know had a tenant on 23 Nov, so ask when the lease ends.",
   },
   {
     q: "What does a 2-bedroom apartment rent for in Muscat Hills?",
@@ -151,7 +152,7 @@ const articleJsonLd = {
   headline: ogTitle,
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-12-14",
-  dateModified: "2026-12-14",
+  dateModified: "2026-12-17",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
   about:
@@ -216,7 +217,7 @@ const MuscatHillsApartmentsForForeigners = () => {
               Muscat Hills apartments a foreigner can buy: ready and off-plan
             </h1>
             <p className="text-sm text-muted-foreground mb-4">
-              Updated 14 December 2026 · By Waleed Al Abri, real estate advisor
+              Updated 17 December 2026 · By Waleed Al Abri, real estate advisor
             </p>
           </div>
 
@@ -225,8 +226,8 @@ const MuscatHillsApartmentsForForeigners = () => {
             <h2 className="text-2xl font-bold text-foreground mb-4">Short answer</h2>
             <p className="text-foreground leading-relaxed mb-6">
               Yes, a foreigner can own an apartment in Muscat Hills, in the projects sold as tourism-complex
-              freehold. I know three of them in December 2026. The Pearl is built: one 1-bedroom was offered at OMR
-              68,000 on 23 Nov 2026. Golf Hills and Opal Residence are off-plan, which means not built yet. Golf
+              freehold. I know three of them in December 2026. The Pearl is built: a 2-bedroom was offered at OMR
+              100,000 on 23 Nov 2026. Golf Hills and Opal Residence are off-plan, which means not built yet. Golf
               Hills 1-bedrooms start at OMR 59,900 before VAT (developer offer, 7 Oct 2026). Opal 1-bedrooms start at
               OMR 79,843 (12 Nov 2026). A 2-bedroom rents for OMR 491 a month on average (Savills, first quarter of
               2026).
@@ -255,7 +256,7 @@ const MuscatHillsApartmentsForForeigners = () => {
               ))}
             </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              In pounds: on 11 December 2026 one rial was about £2.01. So OMR 68,000 was about £136,500. The rate
+              In pounds: on 11 December 2026 one rial was about £2.01. So OMR 100,000 was about £200,700. The rate
               moves every day. The rial price does not.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-6">
@@ -294,11 +295,11 @@ const MuscatHillsApartmentsForForeigners = () => {
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
               <strong>Rent starts at once, or later.</strong> A built apartment can be rented from the first month.
-              Both Pearl apartments above had tenants on 23 Nov.
+              The Pearl 2-bedroom above had a tenant on 23 Nov.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Off-plan needs less money at the start. Golf Hills asks 3,145 to book and 9,434 within 45 days on its
-              cheapest 1-bedroom. The Pearl 1-bedroom needs 68,000 on the day of transfer, from your own money, or a
+              cheapest 1-bedroom. At The Pearl you need the full price on the day of transfer, from your own money, or a
               bank loan if a bank approves you.
             </p>
           </div>
@@ -441,7 +442,7 @@ const MuscatHillsApartmentsForForeigners = () => {
               <li>
                 • Developer and rep figures: Golf Hills sales offer for one apartment, 7 Oct 2026 (price and payment
                 plan), brochure, and price sheet of 21 Jun 2026 (2-bedrooms) · Golf Hills handover year, sales rep
-                voice note, 1 Aug 2026 · The Pearl, sales rep message of 23 Nov 2026 · Opal Residence, developer
+                voice note, 1 Aug 2026 · The Pearl, sales rep messages of 23 Nov, 14 Dec and 16 Dec 2026 · Opal Residence, developer
                 sales message of 12 Nov 2026, availability and unit plan of 13 and 14 Dec 2026.
               </li>
             </ul>
