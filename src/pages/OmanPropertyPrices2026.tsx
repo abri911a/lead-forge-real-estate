@@ -137,7 +137,7 @@ const rows: Row[] = [
       href: "https://kvland.com/property/opal-residential-project-muscat-hills/",
     },
     change: "-1%",
-    reason: "Flat",
+    reason: "Flat. Studios are now sold out (developer).",
   },
   {
     project: "The Plaza, Sustainable City Yiti",

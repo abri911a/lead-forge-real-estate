@@ -156,10 +156,10 @@ export const areas: Area[] = [
       {
         name: "Opal Residence",
         by: "Al Nama",
-        unit: "From-price on the developer page (a studio, before VAT, per a broker)",
-        price: "from 44,645",
-        date: "live 8 Nov 2026 (developer)",
-        priceSource: { label: "developer page" },
+        unit: "1-bedroom, 82 m². Studios are sold out.",
+        price: "from 79,843 (VAT not stated)",
+        date: "12 Nov 2026 (developer)",
+        priceSource: { label: "developer sales team, by WhatsApp" },
         whoCanBuy: "Freehold for all nationalities",
         whoSource: { label: "developer" },
         handover: "Q4 2028",
@@ -274,7 +274,7 @@ export const usd = (price: string) => {
 // Every row is read from the list, so it can never show a different price or date from its card.
 // A project that is removed from the list drops out of the rows by itself.
 export const quickRows = [
-  { name: "Opal Residence", unit: "Studio", vat: "+ VAT" },
+  { name: "Opal Residence", unit: "1-bedroom", vat: "" },
   { name: "Sky Park (Tathmeer Parks)", unit: "1-bedroom", vat: "" },
   { name: "Solaris", unit: "2-bedroom", vat: "" },
 ].flatMap((q) => {
@@ -292,7 +292,7 @@ export const quickDates =
 // Price table on the "Can foreigners buy" page (4 Dec 2026): the page AI answers quote most. One project per area, only prices
 // checked in the last 3 months. Read from the list, so it can never differ from the card. A project marked sold out or older drops out.
 export const guidePriceRows = [
-  { name: "Opal Residence", unit: "Studio" },
+  { name: "Opal Residence", unit: "1-bedroom, 82 m²" },
   { name: "Yenaier Residences", unit: "Studio, 64 m²" },
   { name: "Solaris", unit: "2-bedroom" },
   { name: "Sky Park (Tathmeer Parks)", unit: "1-bedroom" },
@@ -306,7 +306,7 @@ export const guidePriceRows = [
     ...q,
     areaName: area.name,
     figure: `${p.price.startsWith("from ") ? "From " : ""}OMR ${amount}`,
-    vat: q.name === "Opal Residence" ? "plus VAT" : p.price.replace(/^from /, "").replace(amount, "").replace(/[()]/g, "").trim(),
+    vat: p.price.replace(/^from /, "").replace(amount, "").replace(/[()]/g, "").trim(),
     dollars: usd(p.price),
     checked: p.date.match(/\d{1,2} \w{3} \d{4}/)?.[0] ?? "",
   }];

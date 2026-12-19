@@ -187,11 +187,12 @@ const areas: Area[] = [
       {
         name: "Opal Residence",
         by: "Al Nama",
-        unit: "سعر البداية من صفحة المطوّر (استوديو، قبل الضريبة، حسب وسيط)",
+        unit: "غرفة نوم واحدة، 82 م² (الاستوديو خلص)",
         from: true,
-        amount: "44,645",
-        date: "على الصفحة يوم 8 نوفمبر 2026 (المطوّر)",
-        priceSource: { label: "صفحة المطوّر" },
+        amount: "79,843",
+        priceNote: "الضريبة غير مذكورة",
+        date: "12 نوفمبر 2026 (المطوّر)",
+        priceSource: { label: "فريق مبيعات المطوّر، واتساب" },
         whoCanBuy: "تملك حر لكل الجنسيات",
         whoSource: { label: "المطوّر" },
         handover: "الربع الرابع 2028",
@@ -305,7 +306,7 @@ const articleJsonLd = {
   headline: "عقارات في عُمان يمكن للأجنبي شراؤها: المشاريع والأسعار",
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-10-21",
-  dateModified: "2026-11-22",
+  dateModified: "2026-12-19",
   inLanguage: "ar",
   publisher: { "@type": "Organization", name: "Waleed Property" },
 };
@@ -349,7 +350,7 @@ const PropertyForForeignersAr = () => (
             عقارات في عُمان يمكن للأجنبي شراؤها: المشاريع والأسعار
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            آخر تحديث 22 نوفمبر 2026 · وليد العبري، مستشار عقاري
+            آخر تحديث 19 ديسمبر 2026 · وليد العبري، مستشار عقاري
           </p>
           <PublishedInStrip className="mt-2" />
         </div>
@@ -551,7 +552,7 @@ const PropertyForForeignersAr = () => (
             ))}
           </ol>
           <p className="text-sm text-muted-foreground mt-4">
-            مصدر السعر والملكية لكل مشروع موجود على بطاقته. آخر تحديث 22 نوفمبر 2026. إذا رأيت
+            مصدر السعر والملكية لكل مشروع موجود على بطاقته. آخر تحديث 19 ديسمبر 2026. إذا رأيت
             سعراً خاطئاً أو قديماً، أخبرني على واتساب وسأتحقق منه.
           </p>
         </div>

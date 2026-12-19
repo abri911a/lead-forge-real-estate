@@ -47,7 +47,7 @@ const articleJsonLd = {
   headline: "Property for Sale in Oman for Foreigners: Projects You Can Buy, With Prices",
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-10-17",
-  dateModified: "2026-12-08",
+  dateModified: "2026-12-19",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
 };
@@ -75,7 +75,8 @@ if (strayPlan) throw new Error(`Payment plan "${strayPlan.name}" points at a pro
 const toStart = (first30: string) => (first30.startsWith("About ") ? `About OMR ${first30.slice(6)}` : `OMR ${first30}`);
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-// Lowest-price entry, shown right under the short answer (Waleed, 31 Oct 2026). Read from the list itself,
+// Opal entry box, shown right under the short answer (Waleed, 31 Oct 2026). 19 Dec: Opal studios sold out, so the box
+// no longer claims the lowest price on the page (Yenaier and Wadi Zaha are lower); it shows the Muscat Hills start. Read from the list itself,
 // so the box can never show a different price from the card. If Opal sells out or is removed, the box disappears.
 const lowest = areas.flatMap((a) => a.projects.map((p) => ({ ...p, areaId: a.id, areaName: a.name }))).find((p) => p.name === "Opal Residence");
 
@@ -113,7 +114,7 @@ const PropertyForForeigners = () => (
             Property in Oman You Can Buy as a Foreigner: Projects and Prices
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            Updated December 8, 2026 · By Waleed Al Abri, Real Estate Advisor
+            Updated December 19, 2026 · By Waleed Al Abri, Real Estate Advisor
           </p>
           {quickRows.length > 0 && (
             <div className="mb-6">
@@ -167,7 +168,7 @@ const PropertyForForeigners = () => (
               and a link to the page where I found it.
             </p>
             <p>
-              The cheapest start around OMR 44,000 to 55,000. Most 1-bedrooms are OMR 60,000 to
+              The cheapest start around OMR 53,000 to 70,000. Most 1-bedrooms are OMR 60,000 to
               140,000.
             </p>
             <p>Prices change as units sell. Ask me for today's price before you decide.</p>
@@ -177,16 +178,16 @@ const PropertyForForeigners = () => (
         {lowest && (
           <div className="bg-card border border-gold/60 rounded-lg p-6 mb-12">
             <h2 className="text-2xl font-bold text-foreground">{lowest.name}</h2>
-            <p className="text-foreground">The lowest entry price on this page.</p>
+            <p className="text-foreground">A starting price in Muscat Hills, near the airport.</p>
             <p className="text-sm text-muted-foreground">
               {lowest.by} · {lowest.areaName}
             </p>
             <p className="text-3xl font-bold text-gold leading-tight mt-2 tabular-nums whitespace-nowrap">
               {splitPrice(lowest.price).figure}
             </p>
-            <p className="text-sm text-muted-foreground tabular-nums">{priceNote(lowest.price, splitPrice(lowest.price).vat || "plus VAT")}</p>
+            <p className="text-sm text-muted-foreground tabular-nums">{priceNote(lowest.price, splitPrice(lowest.price).vat)}</p>
             <p className="text-foreground mt-3">
-              Studio. {lowest.whoCanBuy}. Handover {lowest.handover}.
+              {lowest.unit} {lowest.whoCanBuy}. Handover {lowest.handover}.
             </p>
             <p className="text-sm text-muted-foreground mt-1">
               Price date: {lowest.date} ·{" "}
