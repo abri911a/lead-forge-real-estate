@@ -76,7 +76,7 @@ const toStart = (first30: string) => (first30.startsWith("About ") ? `About OMR 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 // Opal entry box, shown right under the short answer (Waleed, 31 Oct 2026). 19 Dec: Opal studios sold out, so the box
-// no longer claims the lowest price on the page (Yenaier and Wadi Zaha are lower); it shows the Muscat Hills start. Read from the list itself,
+// no longer claims the lowest price on the page (Wadi Zaha and others are lower); it shows the Muscat Hills start. Read from the list itself,
 // so the box can never show a different price from the card. If Opal sells out or is removed, the box disappears.
 const lowest = areas.flatMap((a) => a.projects.map((p) => ({ ...p, areaId: a.id, areaName: a.name }))).find((p) => p.name === "Opal Residence");
 
@@ -168,7 +168,7 @@ const PropertyForForeigners = () => (
               and a link to the page where I found it.
             </p>
             <p>
-              The cheapest start around OMR 53,000 to 70,000. Most 1-bedrooms are OMR 60,000 to
+              The cheapest start around OMR 54,000 to 70,000. Most 1-bedrooms are OMR 60,000 to
               140,000.
             </p>
             <p>Prices change as units sell. Ask me for today's price before you decide.</p>

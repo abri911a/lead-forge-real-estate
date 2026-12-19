@@ -56,7 +56,7 @@ const SultanHaithamCityGuide = () => (
         title: "Sultan Haitham City Buyer Guide (2026): Facts, Prices, Residency",
         description,
         datePublished: "2025-01-19",
-        dateModified: "2026-11-08",
+        dateModified: "2026-12-19",
       }}
     />
 
@@ -69,7 +69,7 @@ const SultanHaithamCityGuide = () => (
             Sultan Haitham City: A Buyer's Guide
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            Updated November 8, 2026 · By Waleed Al Abri, Real Estate Advisor
+            Updated December 19, 2026 · By Waleed Al Abri, Real Estate Advisor
           </p>
           <PublishedInStrip className="mt-2" />
         </div>
@@ -181,8 +181,8 @@ const SultanHaithamCityGuide = () => (
                 (about $142,000). Broker listing, September 2026.
               </li>
               <li>
-                • <strong className="text-foreground">Yenaier Residences:</strong> studio, 64 m², OMR
-                53,550 with VAT (about $139,000). Broker listing, 19 October 2026.
+                • <strong className="text-foreground">Yenaier Residences:</strong> studio, 85 m², OMR
+                63,840 with VAT (about $166,000). Developer sales team, 10 November 2026.
               </li>
               <li>
                 • <strong className="text-foreground">Sarooj Oasis (Azha):</strong> 1 bedroom, 70 m²,

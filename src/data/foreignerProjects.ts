@@ -233,10 +233,12 @@ export const areas: Area[] = [
       {
         name: "Yenaier Residences",
         by: "Adanté Realty",
-        unit: "Studio, 64 m²",
-        price: "53,550 (VAT included)",
-        date: "checked 8 Nov 2026 (broker; price list reviewed 19 Oct 2026)",
-        priceSource: { label: "ISKAN", href: "https://iskanco.com/property/yenaier-building-101-studio-l2-sd-01/" },
+        // 19 Dec 2026: was a broker's 64 m² studio at 53,550 (ISKAN). The developer's sales agent has only 85 m² studios
+        // (offer 5 Nov, still available at the same price 10 Nov) and a 1-bedroom (13 Dec). Matches the payment plans page.
+        unit: "Studio, 85 m². A 1-bedroom (86.55 m²) was 69,825 with VAT on 13 Dec 2026.",
+        price: "63,840 (VAT included)",
+        date: "10 Nov 2026 (developer sales team)",
+        priceSource: { label: "developer sales offer" },
         whoCanBuy: "Described as open to all nationalities (press). Title: see note",
         whoSource: { label: "Gulf News", href: "https://gulfnews.com/world/gulf/adante-realty-launches-yenaier-residences-in-oman-1.500017306" },
         handover: "June 2029 (developer sales, 18 Oct 2026)",
@@ -293,7 +295,7 @@ export const quickDates =
 // checked in the last 3 months. Read from the list, so it can never differ from the card. A project marked sold out or older drops out.
 export const guidePriceRows = [
   { name: "Opal Residence", unit: "1-bedroom, 82 m²" },
-  { name: "Yenaier Residences", unit: "Studio, 64 m²" },
+  { name: "Yenaier Residences", unit: "Studio, 85 m²" },
   { name: "Solaris", unit: "2-bedroom" },
   { name: "Sky Park (Tathmeer Parks)", unit: "1-bedroom" },
   { name: "Zen Residences", unit: "2-bedroom, 133 m²" },
