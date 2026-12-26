@@ -52,7 +52,7 @@ export const areas: Area[] = [
         unit: "1-bedroom, about 66 m²",
         price: "from 140,316",
         date: "live 8 Nov 2026 (broker)",
-        priceSource: { label: "Palmera", href: "https://www.palmera.realestate/oman/property/vistal-by-victoria-swarovski/" },
+        priceSource: { label: "Palmera" },
         whoCanBuy: "Freehold, with residency for foreign buyers",
         whoSource: { label: "Oman Observer", href: "https://www.omanobserver.om/article/1180942/business/first-victoria-swarovski-branded-residential-project-launched-at-al-mouj-muscat" },
         handover: "Q4 2029",
@@ -116,9 +116,9 @@ export const areas: Area[] = [
         price: "85,971",
         date: "Apr 2026 developer list, via a broker",
         older: true,
-        priceSource: { label: "muscat.properties", href: "https://muscat.properties/projects/tsc-yiti-the-plaza" },
+        priceSource: { label: "muscat.properties" },
         whoCanBuy: "Freehold, any nationality (broker statement)",
-        whoSource: { label: "muscat.properties", href: "https://muscat.properties/projects/tsc-yiti-the-plaza" },
+        whoSource: { label: "muscat.properties" },
         handover: "Dec 2027",
       },
       {
@@ -128,9 +128,9 @@ export const areas: Area[] = [
         price: "125,605",
         date: "18 Feb 2026 (broker)",
         older: true,
-        priceSource: { label: "Tropical Riviera", href: "https://tropicalriviera.com/the-great-escape-2-signature-residences-aida-oman/" },
+        priceSource: { label: "Tropical Riviera" },
         whoCanBuy: "All nationalities (broker statement)",
-        whoSource: { label: "Tropical Riviera", href: "https://tropicalriviera.com/the-great-escape-2-signature-residences-aida-oman/" },
+        whoSource: { label: "Tropical Riviera" },
         handover: "June 2029",
       },
       {
@@ -140,7 +140,7 @@ export const areas: Area[] = [
         price: "139,200",
         date: "18 Jul 2026 (broker guide)",
         older: true,
-        priceSource: { label: "Palmera", href: "https://www.palmera.realestate/oman/guides/aida-yiti/" },
+        priceSource: { label: "Palmera" },
         whoCanBuy: "Freehold, all nationalities",
         whoSource: { label: "Dar Global" },
         handover: "Sep 2029",
@@ -207,7 +207,7 @@ export const areas: Area[] = [
         price: "65,500 (VAT probably extra)",
         date: "18 Jul 2026 (broker guide)",
         older: true,
-        priceSource: { label: "Palmera", href: "https://www.palmera.realestate/oman/guides/hawana-salalah/" },
+        priceSource: { label: "Palmera" },
         whoCanBuy: "Open to international buyers, residency for all nationalities",
         whoSource: { label: "developer" },
       },
@@ -225,7 +225,7 @@ export const areas: Area[] = [
         unit: "Studio, 54 m²",
         price: "54,705",
         date: "3 Sep 2026 (broker); other brokers show more",
-        priceSource: { label: "Damas Global", href: "https://damas.net/en/oman/guides/sultan-haitham-city-shc" },
+        priceSource: { label: "Damas Global" },
         whoCanBuy: "Sold to foreign buyers (sales site). Title: see note",
         whoSource: { label: "sales site" },
         handover: "2028 (brokers)",
@@ -233,11 +233,11 @@ export const areas: Area[] = [
       {
         name: "Yenaier Residences",
         by: "Adanté Realty",
-        // 19 Dec 2026: was a broker's 64 m² studio at 53,550 (ISKAN). The developer's sales agent has only 85 m² studios
-        // (offer 5 Nov, still available at the same price 10 Nov) and a 1-bedroom (13 Dec). Matches the payment plans page.
-        unit: "Studio, 85 m². A 1-bedroom (86.55 m²) was 69,825 with VAT on 13 Dec 2026.",
-        price: "63,840 (VAT included)",
-        date: "10 Nov 2026 (developer sales team)",
+        // 26 Dec 2026: leads with the 1-bedroom (developer's sales agent confirmed it 13 Dec). The 85 m² studio was last
+        // confirmed 10 Nov. The old broker figure (64 m² studio, 53,550) is gone.
+        unit: "1-bedroom, 86.55 m². The studio, 85 m², was 63,840 with VAT on 10 Nov 2026.",
+        price: "69,825 (VAT included)",
+        date: "13 Dec 2026 (developer sales team)",
         priceSource: { label: "developer sales offer" },
         whoCanBuy: "Described as open to all nationalities (press). Title: see note",
         whoSource: { label: "Gulf News", href: "https://gulfnews.com/world/gulf/adante-realty-launches-yenaier-residences-in-oman-1.500017306" },
@@ -250,7 +250,7 @@ export const areas: Area[] = [
         price: "60,765",
         date: "9 Jun 2026 (broker)",
         older: true,
-        priceSource: { label: "Wave Homes", href: "https://www.wavehomes.net/property-search~action=detail,pid=3202" },
+        priceSource: { label: "Wave Homes" },
         whoCanBuy: "Omanis and expats can buy (press). Title: see note",
         whoSource: { label: "Oman Observer", href: "https://www.omanobserver.om/article/1164471/business/economy/sarooj-oasis-launched-at-sultan-haitham-city" },
         handover: "Q4 2028 (broker)",
@@ -276,13 +276,13 @@ export const usd = (price: string) => {
 // Every row is read from the list, so it can never show a different price or date from its card.
 // A project that is removed from the list drops out of the rows by itself.
 export const quickRows = [
+  { name: "Yenaier Residences", unit: "1-bedroom", vat: "" },
   { name: "Opal Residence", unit: "1-bedroom", vat: "" },
-  { name: "Sky Park (Tathmeer Parks)", unit: "1-bedroom", vat: "" },
   { name: "Solaris", unit: "2-bedroom", vat: "" },
 ].flatMap((q) => {
   const area = areas.find((a) => a.projects.some((p) => p.name === q.name));
   const p = area?.projects.find((x) => x.name === q.name);
-  const amount = p?.price.match(/^from ([\d,]+)/)?.[1];
+  const amount = p?.price.match(/^(?:from )?([\d,]+)/)?.[1];
   if (!area || !p || !amount) return [];
   const checked = p.date.match(/\d{1,2} \w{3} \d{4}/)?.[0] ?? "";
   return [{ ...q, areaName: area.name.replace(" Muscat", ""), amount, dollars: usd(p.price), checked }];
@@ -295,7 +295,7 @@ export const quickDates =
 // checked in the last 3 months. Read from the list, so it can never differ from the card. A project marked sold out or older drops out.
 export const guidePriceRows = [
   { name: "Opal Residence", unit: "1-bedroom, 82 m²" },
-  { name: "Yenaier Residences", unit: "Studio, 85 m²" },
+  { name: "Yenaier Residences", unit: "1-bedroom, 87 m²" },
   { name: "Solaris", unit: "2-bedroom" },
   { name: "Sky Park (Tathmeer Parks)", unit: "1-bedroom" },
   { name: "Zen Residences", unit: "2-bedroom, 133 m²" },

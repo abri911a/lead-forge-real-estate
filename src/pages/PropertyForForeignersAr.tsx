@@ -13,7 +13,7 @@ import SeoHead from "@/components/SeoHead";
 
 const title = "عقارات للبيع في عُمان للأجانب (2026): مشاريع يمكنك شراؤها مع الأسعار | Waleed Property";
 const description =
-  "14 مشروعاً في عُمان يمكن للأجانب شراؤها، مع السعر المعلن وتاريخه ورابط المصدر. الموج، خليج مسقط، يتي، مسقط هيلز، جبل السيفة، صلالة ومدينة السلطان هيثم.";
+  "14 مشروعاً في عُمان يمكن للأجانب شراؤها، مع السعر المعلن وتاريخه ومصدره. الموج، خليج مسقط، يتي، مسقط هيلز، جبل السيفة، صلالة ومدينة السلطان هيثم.";
 const canonical = "https://waleedproperty.com/ar/property-for-sale-in-oman-for-foreigners";
 const englishUrl = "https://waleedproperty.com/property-for-sale-in-oman-for-foreigners";
 
@@ -81,7 +81,7 @@ const areas: Area[] = [
         from: true,
         amount: "140,316",
         date: "على الصفحة يوم 8 نوفمبر 2026 (وسيط)",
-        priceSource: { label: "Palmera", href: "https://www.palmera.realestate/oman/property/vistal-by-victoria-swarovski/" },
+        priceSource: { label: "Palmera" },
         whoCanBuy: "تملك حر، مع إقامة للمشتري الأجنبي",
         whoSource: { label: "Oman Observer", href: "https://www.omanobserver.om/article/1180942/business/first-victoria-swarovski-branded-residential-project-launched-at-al-mouj-muscat" },
         handover: "الربع الرابع 2029",
@@ -148,9 +148,9 @@ const areas: Area[] = [
         amount: "85,971",
         date: "قائمة المطوّر أبريل 2026، عن طريق وسيط",
         older: true,
-        priceSource: { label: "muscat.properties", href: "https://muscat.properties/projects/tsc-yiti-the-plaza" },
+        priceSource: { label: "muscat.properties" },
         whoCanBuy: "تملك حر، أي جنسية (حسب الوسيط)",
-        whoSource: { label: "muscat.properties", href: "https://muscat.properties/projects/tsc-yiti-the-plaza" },
+        whoSource: { label: "muscat.properties" },
         handover: "ديسمبر 2027",
       },
       {
@@ -160,9 +160,9 @@ const areas: Area[] = [
         amount: "125,605",
         date: "18 فبراير 2026 (وسيط)",
         older: true,
-        priceSource: { label: "Tropical Riviera", href: "https://tropicalriviera.com/the-great-escape-2-signature-residences-aida-oman/" },
+        priceSource: { label: "Tropical Riviera" },
         whoCanBuy: "كل الجنسيات (حسب الوسيط)",
-        whoSource: { label: "Tropical Riviera", href: "https://tropicalriviera.com/the-great-escape-2-signature-residences-aida-oman/" },
+        whoSource: { label: "Tropical Riviera" },
         handover: "يونيو 2029",
       },
       {
@@ -172,7 +172,7 @@ const areas: Area[] = [
         amount: "139,200",
         date: "18 يوليو 2026 (دليل وسيط)",
         older: true,
-        priceSource: { label: "Palmera", href: "https://www.palmera.realestate/oman/guides/aida-yiti/" },
+        priceSource: { label: "Palmera" },
         whoCanBuy: "تملك حر، لكل الجنسيات",
         whoSource: { label: "Dar Global" },
         handover: "سبتمبر 2029",
@@ -242,7 +242,7 @@ const areas: Area[] = [
         priceNote: "الضريبة غالباً غير شاملة",
         date: "18 يوليو 2026 (دليل وسيط)",
         older: true,
-        priceSource: { label: "Palmera", href: "https://www.palmera.realestate/oman/guides/hawana-salalah/" },
+        priceSource: { label: "Palmera" },
         whoCanBuy: "مفتوح للمشترين من خارج عُمان، وإقامة لكل الجنسيات",
         whoSource: { label: "المطوّر" },
       },
@@ -259,7 +259,7 @@ const areas: Area[] = [
         unit: "استوديو، 54 م²",
         amount: "54,705",
         date: "3 سبتمبر 2026 (وسيط)؛ وسطاء آخرون يعرضون سعراً أعلى",
-        priceSource: { label: "Damas Global", href: "https://damas.net/ar/oman/guides/sultan-haitham-city-shc" },
+        priceSource: { label: "Damas Global" },
         whoCanBuy: "يُباع للمشترين الأجانب (موقع المبيعات). الملكية: انظر الملاحظة",
         whoSource: { label: "موقع المبيعات" },
         handover: "2028 (حسب الوسطاء)",
@@ -267,10 +267,10 @@ const areas: Area[] = [
       {
         name: "Yenaier Residences",
         by: "Adanté Realty",
-        unit: "استوديو، 85 م². غرفة نوم واحدة (86.55 م²) كانت 69,825 شامل الضريبة يوم 13 ديسمبر 2026",
-        amount: "63,840",
+        unit: "غرفة نوم واحدة، 86.55 م². الاستوديو (85 م²) كان 63,840 شامل الضريبة يوم 10 نوفمبر 2026",
+        amount: "69,825",
         priceNote: "شامل الضريبة",
-        date: "10 نوفمبر 2026 (فريق مبيعات المطوّر)",
+        date: "13 ديسمبر 2026 (فريق مبيعات المطوّر)",
         priceSource: { label: "عرض مبيعات المطوّر" },
         whoCanBuy: "موصوف بأنه مفتوح لكل الجنسيات (الصحافة). الملكية: انظر الملاحظة",
         whoSource: { label: "Gulf News", href: "https://gulfnews.com/world/gulf/adante-realty-launches-yenaier-residences-in-oman-1.500017306" },
@@ -283,7 +283,7 @@ const areas: Area[] = [
         amount: "60,765",
         date: "9 يونيو 2026 (وسيط)",
         older: true,
-        priceSource: { label: "Wave Homes", href: "https://www.wavehomes.net/property-search~action=detail,pid=3202" },
+        priceSource: { label: "Wave Homes" },
         whoCanBuy: "يحق للعُمانيين والوافدين الشراء (الصحافة). الملكية: انظر الملاحظة",
         whoSource: { label: "Oman Observer", href: "https://www.omanobserver.om/article/1164471/business/economy/sarooj-oasis-launched-at-sultan-haitham-city" },
         handover: "الربع الرابع 2028 (وسيط)",
@@ -306,7 +306,7 @@ const articleJsonLd = {
   headline: "عقارات في عُمان يمكن للأجنبي شراؤها: المشاريع والأسعار",
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-10-21",
-  dateModified: "2026-12-19",
+  dateModified: "2026-12-26",
   inLanguage: "ar",
   publisher: { "@type": "Organization", name: "Waleed Property" },
 };
@@ -350,7 +350,7 @@ const PropertyForForeignersAr = () => (
             عقارات في عُمان يمكن للأجنبي شراؤها: المشاريع والأسعار
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            آخر تحديث 19 ديسمبر 2026 · وليد العبري، مستشار عقاري
+            آخر تحديث 26 ديسمبر 2026 · وليد العبري، مستشار عقاري
           </p>
           <PublishedInStrip className="mt-2" />
         </div>
@@ -364,11 +364,10 @@ const PropertyForForeignersAr = () => (
               وبعض المشاريع في مدينة السلطان هيثم تُباع أيضاً للأجانب.
             </p>
             <p>
-              تحت ستجد {count} مشروعاً في هذه المناطق بسعر معلن. لكل سعر تاريخ ورابط للصفحة التي
-              وجدته فيها.
+              تحت ستجد {count} مشروعاً في هذه المناطق بسعر معلن. لكل سعر تاريخ ومصدر.
             </p>
             <p>
-              الأرخص يبدأ من حوالي 44,000 إلى 55,000 ريال عُماني. أغلب الشقق بغرفة نوم واحدة بين
+              الأرخص يبدأ من حوالي 54,000 إلى 70,000 ريال عُماني. أغلب الشقق بغرفة نوم واحدة بين
               60,000 و140,000 ريال.
             </p>
             <p>الأسعار تتغير مع بيع الوحدات. اسألني عن سعر اليوم قبل أن تقرر.</p>
@@ -552,7 +551,7 @@ const PropertyForForeignersAr = () => (
             ))}
           </ol>
           <p className="text-sm text-muted-foreground mt-4">
-            مصدر السعر والملكية لكل مشروع موجود على بطاقته. آخر تحديث 19 ديسمبر 2026. إذا رأيت
+            مصدر السعر والملكية لكل مشروع موجود على بطاقته. آخر تحديث 26 ديسمبر 2026. إذا رأيت
             سعراً خاطئاً أو قديماً، أخبرني على واتساب وسأتحقق منه.
           </p>
         </div>

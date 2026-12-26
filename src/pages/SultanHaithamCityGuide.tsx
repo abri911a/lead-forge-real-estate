@@ -56,7 +56,7 @@ const SultanHaithamCityGuide = () => (
         title: "Sultan Haitham City Buyer Guide (2026): Facts, Prices, Residency",
         description,
         datePublished: "2025-01-19",
-        dateModified: "2026-12-19",
+        dateModified: "2026-12-26",
       }}
     />
 
@@ -69,7 +69,7 @@ const SultanHaithamCityGuide = () => (
             Sultan Haitham City: A Buyer's Guide
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            Updated December 19, 2026 · By Waleed Al Abri, Real Estate Advisor
+            Updated December 26, 2026 · By Waleed Al Abri, Real Estate Advisor
           </p>
           <PublishedInStrip className="mt-2" />
         </div>
@@ -173,7 +173,7 @@ const SultanHaithamCityGuide = () => (
               .
             </p>
             <p className="text-foreground font-semibold">
-              Lowest public prices I could check, by neighbourhood (checked 8 November 2026):
+              Lowest public prices I could check, by neighbourhood (date on each line):
             </p>
             <ul className="space-y-2 [&>li]:pl-[0.56em] [&>li]:-indent-[0.56em]">
               <li>

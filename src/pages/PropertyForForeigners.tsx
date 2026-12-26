@@ -18,7 +18,7 @@ import { cardPlan, plans } from "@/data/paymentPlans";
 
 const title = "Property for Sale in Oman for Foreigners (2026): Projects You Can Buy, With Prices | Waleed Property";
 const description =
-  "14 projects in Oman that foreigners can buy, with a public price, the date, and a link to the source. Al Mouj, Muscat Bay, Yiti, Muscat Hills, Jebel Sifah, Salalah and Sultan Haitham City.";
+  "14 projects in Oman that foreigners can buy, with a public price, the date, and the source. Al Mouj, Muscat Bay, Yiti, Muscat Hills, Jebel Sifah, Salalah and Sultan Haitham City.";
 const canonical = "https://waleedproperty.com/property-for-sale-in-oman-for-foreigners";
 
 // Developer sources are cited as plain text, never linked (Waleed, 31 Oct 2026: a buyer who clicks through goes direct).
@@ -47,7 +47,7 @@ const articleJsonLd = {
   headline: "Property for Sale in Oman for Foreigners: Projects You Can Buy, With Prices",
   author: { "@type": "Person", name: "Waleed Al Abri", jobTitle: "Real Estate Advisor" },
   datePublished: "2026-10-17",
-  dateModified: "2026-12-19",
+  dateModified: "2026-12-26",
   inLanguage: "en",
   publisher: { "@type": "Organization", name: "Waleed Property" },
 };
@@ -114,11 +114,11 @@ const PropertyForForeigners = () => (
             Property in Oman You Can Buy as a Foreigner: Projects and Prices
           </h1>
           <p className="text-sm text-muted-foreground mb-4">
-            Updated December 19, 2026 · By Waleed Al Abri, Real Estate Advisor
+            Updated December 26, 2026 · By Waleed Al Abri, Real Estate Advisor
           </p>
           {quickRows.length > 0 && (
             <div className="mb-6">
-              <p className="text-base text-foreground mb-2">{count} projects on this page. Three starting prices:</p>
+              <p className="text-base text-foreground mb-2">{count} projects on this page. Three examples:</p>
               <ul className="border-t border-gold/30">
                 {quickRows.map((r) => (
                   <li key={r.name} className="border-b border-gold/30">
@@ -144,7 +144,7 @@ const PropertyForForeigners = () => (
                 ))}
               </ul>
               <p className="text-sm text-muted-foreground mt-2 pr-16">
-                Prices checked {quickDates}. Tap a row for the source, or{" "}
+                Prices checked {quickDates}. Tap a row for details, or{" "}
                 <a href={`#${areas[0].id}`} className={linkClass}>
                   see all {count} projects
                 </a>
@@ -156,7 +156,7 @@ const PropertyForForeigners = () => (
         </div>
 
         {/* Short answer */}
-        <div className="bg-card border border-gold/30 rounded-lg p-6 mb-12">
+        <div className="mb-12">
           <h2 className="text-2xl font-bold text-foreground mb-4">Short answer</h2>
           <div className="space-y-3 text-foreground leading-relaxed">
             <p>
@@ -165,7 +165,7 @@ const PropertyForForeigners = () => (
             </p>
             <p>
               Below are {count} projects in those areas with a public price. Each price has a date
-              and a link to the page where I found it.
+              and says where it comes from.
             </p>
             <p>
               The cheapest start around OMR 54,000 to 70,000. Most 1-bedrooms are OMR 60,000 to
@@ -174,6 +174,15 @@ const PropertyForForeigners = () => (
             <p>Prices change as units sell. Ask me for today's price before you decide.</p>
           </div>
         </div>
+
+        <WhatsAppOfferBox
+          showCallbackForm
+          showPhoto
+          heading="Not sure which one fits?"
+          body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects you can legally buy, with today's price. You pay me nothing. The developer pays my commission."
+          message="Hi Waleed, which of these projects can I buy?"
+          showPublications
+        />
 
         {lowest && (
           <div className="bg-card border border-gold/60 rounded-lg p-6 mb-12">
@@ -209,36 +218,6 @@ const PropertyForForeigners = () => (
             </div>
           </div>
         )}
-
-        <WhatsAppOfferBox
-          showCallbackForm
-          heading="Not sure which one fits?"
-          body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects you can legally buy, with today's price. You pay me nothing. The developer pays my commission."
-          message="Hi Waleed, which of these projects can I buy?"
-          showPublications
-        />
-
-        {/* How to read */}
-        <div className="mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">How to read this list</h2>
-          <ul className="space-y-3 text-muted-foreground leading-relaxed list-disc pl-6">
-            <li>
-              Prices are in Omani rials. They are asking prices on the date shown, not offers. "From"
-              means the cheapest unit on that page.
-            </li>
-            <li>
-              Most new units from a developer carry 5% VAT. Some pages include it, some do not. I
-              say which when the page says.
-            </li>
-            <li>
-              Many prices come from brokers, not the developer. I say which. Prices older than 3
-              months are marked.
-            </li>
-            <li>
-              I do not list rental yields here. They depend on the exact unit and the price you pay.
-            </li>
-          </ul>
-        </div>
 
         {/* Area nav */}
         <nav aria-label="Areas" className="mb-10 flex flex-wrap gap-2">
@@ -360,6 +339,28 @@ const PropertyForForeigners = () => (
           </section>
         ))}
 
+        {/* How to read */}
+        <div className="mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">How to read this list</h2>
+          <ul className="space-y-3 text-muted-foreground leading-relaxed list-disc pl-6">
+            <li>
+              Prices are in Omani rials. They are asking prices on the date shown, not offers. "From"
+              means the cheapest unit on that page.
+            </li>
+            <li>
+              Most new units from a developer carry 5% VAT. Some pages include it, some do not. I
+              say which when the page says.
+            </li>
+            <li>
+              Many prices come from brokers, not the developer. I say which. Prices older than 3
+              months are marked.
+            </li>
+            <li>
+              I do not list rental yields here. They depend on the exact unit and the price you pay.
+            </li>
+          </ul>
+        </div>
+
         {/* Before you book */}
         <div className="mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Before you book any of these</h2>
@@ -409,8 +410,7 @@ const PropertyForForeigners = () => (
             ))}
           </ol>
           <p className="text-sm text-muted-foreground mt-4">
-            Each project's price and ownership source is linked on its card. Checked 8 November
-            2026. If you see a price that is wrong or old, tell me on WhatsApp and I will check it.
+            Each project's price date and source are on its card. If you see a price that is wrong or old, tell me on WhatsApp and I will check it.
           </p>
         </div>
 

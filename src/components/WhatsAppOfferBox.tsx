@@ -16,10 +16,27 @@ interface WhatsAppOfferBoxProps {
   buttonLabel?: string;
   // Second way to reach Waleed for visitors who do not send the WhatsApp message.
   showCallbackForm?: boolean;
+  // Ad landing pages: Waleed's photo, so visitors see who they are messaging (26 Dec 2026).
+  showPhoto?: boolean;
 }
 
-const WhatsAppOfferBox = ({ heading, body, message, showPublications = false, buttonLabel = "Send on WhatsApp", showCallbackForm = false }: WhatsAppOfferBoxProps) => (
+const WhatsAppOfferBox = ({ heading, body, message, showPublications = false, buttonLabel = "Send on WhatsApp", showCallbackForm = false, showPhoto = false }: WhatsAppOfferBoxProps) => (
   <div className="border border-whatsapp/40 bg-whatsapp/5 rounded-lg p-6 mb-12">
+    {showPhoto && (
+      <div className="flex items-center gap-4 mb-4">
+        <img
+          src="/img/waleed-profile-224.webp"
+          alt="Waleed Al Abri"
+          width={72}
+          height={72}
+          className="h-[72px] w-[72px] shrink-0 rounded-full object-cover"
+        />
+        <div>
+          <p className="font-semibold text-foreground leading-snug">Waleed Al Abri</p>
+          <p className="text-sm text-muted-foreground leading-snug">Real estate advisor in Muscat</p>
+        </div>
+      </div>
+    )}
     <h2 className="text-xl font-bold text-foreground mb-2">{heading}</h2>
     <p className="text-muted-foreground leading-relaxed mb-4">{body}</p>
     <a

@@ -147,6 +147,7 @@ const OmanResidencyByProperty = () => {
           <WhatsAppOfferBox
             showPublications
             showCallbackForm
+            showPhoto
             heading="Want a property that gives residency?"
             body="Message me on WhatsApp. I ask your budget and nationality, then send you 3 projects that qualify for residency. You pay me nothing. The developer pays my commission."
             message="Hi Waleed, which property can give me residency in Oman?"
@@ -158,11 +159,10 @@ const OmanResidencyByProperty = () => {
           {/* Two programs */}
           <div className="mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Two programs, not one
+              Oman has two residency programs
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Oman has two residency-by-property programs. Buyers mix them up,
-              and the difference decides what you actually get.
+              Buyers mix them up, and the difference decides what you actually get.
             </p>
             <ul className="space-y-3 text-muted-foreground leading-relaxed mb-4 [&>li]:pl-[0.56em] [&>li]:-indent-[0.56em]">
               <li>

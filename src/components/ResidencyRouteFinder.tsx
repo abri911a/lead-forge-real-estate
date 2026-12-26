@@ -51,7 +51,7 @@ const ROUTES: Record<
     note: "At OMR 200,000 or more, the Golden route also opens once the unit is registered with a title deed.",
   },
   golden: {
-    title: "Two routes. You choose.",
+    title: "You can choose between two residencies",
     verdict: [
       "Owner Residency: sponsor-free, tied to the property, the simpler route.",
       "Golden Residency: a 10-year renewable permit, applied for separately, on a qualifying investment of OMR 200,000 in a completed unit with a title deed.",
@@ -61,7 +61,7 @@ const ROUTES: Record<
     cta: "I am buying at OMR 200,000 or more in an ITC. Owner Residency or Golden, which fits me?",
   },
   usufruct: {
-    title: "Not spelled out. Do not assume.",
+    title: "The rules do not say if this gives residency",
     verdict: [
       "The usufruct route outside ITCs (Ministerial Decision 357/2020) carried no residency when it started.",
       "Whether the June 2026 owner-residency rules cover a registered usufruct has not been stated.",
@@ -80,7 +80,7 @@ const ROUTES: Record<
     cta: "I am a GCC citizen buying in Oman. What applies to me?",
   },
   unsure: {
-    title: "Check what you are actually buying first",
+    title: "First check that you can own this property",
     verdict: [
       "For a non-GCC foreigner, ownership only registers in designated areas: ITCs, the future cities, and named integrated neighbourhoods.",
       "Outside those, a purchase cannot be registered in your name, and no residency follows from it.",
