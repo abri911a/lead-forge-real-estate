@@ -10,7 +10,7 @@ import {
   OmanInvestmentGuide,
   AlMoujGuide,
   SultanHaithamCityGuide,
-  OmanPropertyPrices2026, PropertyForForeigners, PropertyForForeignersAr,
+  OmanPropertyPrices2026, PropertyForForeigners, PropertyForForeignersAr, ApartmentsMuscatAr,
   CanForeignersBuyPropertyInOman,
   OmanResidencyByProperty,
   IsOffPlanPropertySafeInOman,
@@ -46,6 +46,7 @@ const App = () => (
             <Route path="/oman-property-prices-2026" element={<OmanPropertyPrices2026 />} />
             <Route path="/property-for-sale-in-oman-for-foreigners" element={<PropertyForForeigners />} />
             <Route path="/ar/property-for-sale-in-oman-for-foreigners" element={<PropertyForForeignersAr />} />
+            <Route path="/ar/apartments-in-muscat" element={<ApartmentsMuscatAr />} />
             <Route path="/can-foreigners-buy-property-in-oman" element={<CanForeignersBuyPropertyInOman />} />
             <Route path="/oman-residency-by-property" element={<OmanResidencyByProperty />} />
             <Route path="/is-off-plan-property-safe-in-oman" element={<IsOffPlanPropertySafeInOman />} />

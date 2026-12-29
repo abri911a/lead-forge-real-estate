@@ -96,7 +96,8 @@ async function render(route) {
       html = html.replace(/<link rel="preload" as="image" href="\/hero\/[^>]*>\s*/, '');
     }
     // Listing pages: noindex (links still followed) so Google spends its crawl on the guides.
-    if (route.startsWith('/property/')) {
+    // Same for the X ad landing page (X1, 29 Dec 2026): an ad page, not a search page.
+    if (route.startsWith('/property/') || route === '/ar/apartments-in-muscat') {
       const before = html;
       html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow">');
       if (html === before) throw new Error('robots meta not found — noindex not applied');
