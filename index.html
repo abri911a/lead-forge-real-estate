@@ -33,6 +33,25 @@
         })(window, document, "clarity", "script", "ywkgdjf1fs");
       });
     </script>
+    <!-- X (Twitter) pixel roov5. Queue stub now, library after window load, like gtag. Only on the live domain and never in
+         automated browsers, so the prerender neither sends visits nor bakes the library tag into the pages.
+         The WhatsApp tap event is sent from src/lib/adsTracking.ts. -->
+    <script>
+      if (/(^|\.)waleedproperty\.com$/.test(location.hostname) && !navigator.webdriver && !window.twq) {
+        (function (w) {
+          var q = w.twq = function () { q.exe ? q.exe.apply(q, arguments) : q.queue.push(arguments); };
+          q.version = '1.1';
+          q.queue = [];
+        })(window);
+        twq('config', 'roov5');
+        window.addEventListener('load', function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://static.ads-twitter.com/uwt.js';
+          document.head.appendChild(s);
+        });
+      }
+    </script>
     
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

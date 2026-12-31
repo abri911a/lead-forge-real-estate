@@ -6,12 +6,12 @@ import SeoHead from "@/components/SeoHead";
 
 // Privacy page, 8 Dec 2026. Every line here describes something the site really does:
 // the call-back form (CallbackForm.tsx → HighLevel), the WhatsApp tag (lib/adsTracking.ts), the viewing form on
-// listing cards (TourBooking.tsx → Supabase), and the tags in index.html (Google tag, Microsoft Clarity).
+// listing cards (TourBooking.tsx → Supabase), and the tags in index.html (Google tag, Microsoft Clarity, X pixel).
 // If one of those changes, change this page in the same commit. No legal claims, no promises the code does not keep.
 
 const title = "Privacy: What This Site Collects | Waleed Property";
 const description =
-  "What the forms on waleedproperty.com collect, the three tracking tools that run on the site, and how to ask me to delete your details.";
+  "What the forms on waleedproperty.com collect, the four tracking tools that run on the site, and how to ask me to delete your details.";
 const canonical = "https://waleedproperty.com/privacy";
 
 const linkClass = "text-gold underline underline-offset-2 hover:text-gold-light";
@@ -36,7 +36,7 @@ const Privacy = () => (
       <div className="container mx-auto px-4 max-w-4xl [&_p]:max-w-[65ch] [&_li]:max-w-[65ch] [&_strong]:text-foreground">
         <div className="mb-8">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Privacy: what this site collects</h1>
-          <p className="text-sm text-muted-foreground">Updated 8 December 2026 · Waleed Al Abri, Muscat, Oman</p>
+          <p className="text-sm text-muted-foreground">Updated 31 December 2026 · Waleed Al Abri, Muscat, Oman</p>
         </div>
 
         <div className="bg-card border border-gold/30 rounded-lg p-6 mb-12">
@@ -72,7 +72,7 @@ const Privacy = () => (
 
         <div className="mb-12">
           <h2 className={h2}>How the pages are used</h2>
-          <p className={para}>Three tools run on every page.</p>
+          <p className={para}>Four tools run on every page.</p>
           <ul className="space-y-3 text-muted-foreground leading-relaxed mb-4 list-disc pl-5">
             <li>
               Google Analytics counts visits: which pages, from which country, on what kind of device.
@@ -85,9 +85,13 @@ const Privacy = () => (
               Microsoft Clarity records how a visit goes: clicks, taps and scrolling. I watch some
               recordings to find what is broken or confusing.
             </li>
+            <li>
+              The X tag tells X which pages were opened and if a WhatsApp button was tapped. I use it to see if my
+              ads on X work. It runs for every visitor, also if you did not come from X.
+            </li>
           </ul>
           <p className={para}>
-            These tools set cookies in your browser. Google and Microsoft handle that data under their own rules.
+            These tools set cookies in your browser. Google, Microsoft and X handle that data under their own rules.
           </p>
           <p className={para}>
             The site also keeps one small note in your browser: the ad or link that brought you. It stays for 30 days.

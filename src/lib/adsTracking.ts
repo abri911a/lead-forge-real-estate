@@ -5,6 +5,8 @@ const ADS_ID = "AW-17753851829";
 // Conversion label from Google Ads (Goals → Conversions → "WhatsApp tap" → tag setup → "send_to").
 // Paste only the part after the slash. Empty = no Ads conversion is sent.
 const WA_TAP_LABEL = "RjteCL_Irv4cELWP2ZFC";
+// X Ads event "WhatsApp tap" (pixel roov5, loaded in index.html on the live domain only).
+const X_WA_TAP_EVENT = "tw-roov5-roxep";
 // GA4 (G-9SYPLP0KP9) needs no code here: it is combined with the Ads tag in Google's tag settings, so every
 // gtag event already reaches it. Do not add a GA4 config call, it would count each page view twice.
 // Appended to the WhatsApp prefilled text for ad clicks, so the conversation can be matched in the CRM.
@@ -21,6 +23,11 @@ type Gtag = (...args: unknown[]) => void;
 function gtag(...args: unknown[]) {
   const w = window as unknown as { gtag?: Gtag };
   if (typeof w.gtag === "function") w.gtag(...args);
+}
+
+function twq(...args: unknown[]) {
+  const w = window as unknown as { twq?: Gtag };
+  if (typeof w.twq === "function") w.twq(...args);
 }
 
 function rememberPaidClick() {
@@ -107,6 +114,7 @@ export function initAdsTracking() {
       });
       // beacon: the hit survives if a link opens WhatsApp in the same tab
       if (WA_TAP_LABEL) gtag("event", "conversion", { send_to: ADS_ID + "/" + WA_TAP_LABEL, transport_type: "beacon" });
+      twq("event", X_WA_TAP_EVENT, { conversion_id: `wa-${Date.now()}-${Math.random().toString(36).slice(2, 10)}` });
     },
     true,
   );
