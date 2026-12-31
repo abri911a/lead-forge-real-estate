@@ -3,6 +3,7 @@ import { MessageCircle } from "lucide-react";
 import SeoHead from "@/components/SeoHead";
 
 // Landing page for the X ad test X1 (29 Dec 2026). Kept out of the sitemap and marked noindex (scripts/prerender.mjs).
+// Says "for sale only" since 31 Dec 2026: many first chats were people looking to rent.
 // It must say the same thing as the ad: rooms, budget, handover date. No project names, no unit prices, no instalments.
 // The WhatsApp text already carries "(ref: X1)", so adsTracking.ts leaves it as it is.
 
@@ -10,7 +11,7 @@ const title = "تدور شقة في مسقط؟ | وليد العبري";
 const description = "أرسل لي كم غرفة تبي، وكم ميزانيتك، ومتى تبي تستلم. وأقول لك أي مناطق في مسقط تناسبك. للعمانيين والخليجيين.";
 const canonical = "https://waleedproperty.com/ar/apartments-in-muscat";
 
-const message = "السلام عليكم، من إعلان إكس (ref: X1)\nأدور شقة في مسقط\nكم غرفة: \nميزانيتي: \nمتى أبي أستلم: ";
+const message = "السلام عليكم، من إعلان إكس (ref: X1)\nأدور شقة للشراء في مسقط\nكم غرفة: \nميزانيتي للشراء: \nمتى أبي أستلم: ";
 const waUrl = `https://wa.me/96879136646?text=${encodeURIComponent(message)}`;
 
 const linkClass = "text-gold underline underline-offset-2 hover:text-gold-light";
@@ -30,7 +31,7 @@ const WhatsAppLink = () => (
 
 const asks = [
   { q: "كم غرفة تبي", a: "غرفة وصالة، غرفتين، أو أكثر." },
-  { q: "كم ميزانيتك", a: "سعر الشقة كامل، بالريال العماني." },
+  { q: "كم ميزانيتك", a: "سعر الشقة كامل، مب الإيجار الشهري. بالريال العماني." },
   { q: "متى تبي تستلم", a: "الحين، أو تقدر تنتظر شقة تحت البناء." },
 ];
 
@@ -53,6 +54,7 @@ const ApartmentsMuscatAr = () => (
 
     <main dir="rtl" lang="ar" className="container mx-auto px-4 max-w-3xl pt-10 pb-16 md:pt-16">
       <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-5 leading-[1.4] tracking-normal">تدور شقة في مسقط؟</h1>
+      <p className="text-2xl md:text-3xl font-bold text-gold leading-[1.5] mb-4">شقق للبيع فقط، ما عندي شقق للإيجار.</p>
       <p className="text-xl text-foreground leading-relaxed mb-8 max-w-[45ch]">
         أرسل لي كم غرفة تبي، وكم ميزانيتك، ومتى تبي تستلم. وأقول لك أي مناطق تناسبك.
       </p>
